@@ -1,4 +1,6 @@
 node_modules/
+backups/
+test-results/
 dist/
 .vercel/
 .env*

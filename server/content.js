@@ -1,5 +1,5 @@
 import defaults from '../site-defaults.js';
-import { adminFields, emailValid, pageVisibilityDefaults, phoneValid, planGroups } from '../site-model.js';
+import { adminFields, editStorage, emailValid, pageVisibilityDefaults, phoneValid, planGroups } from '../site-model.js';
 import { db } from './db.js';
 import { HttpError } from './http.js';
 
@@ -29,7 +29,7 @@ const required = {
   services: ['name', 'label', 'title', 'image', 'alt', 'discoverTitle', 'videoName'],
   plans: ['name', 'vat'], faq: ['question', 'answer'], interests: ['name']
 };
-const urlFields = new Set(['href', 'logo', 'portrait', 'qr', 'desktop', 'mobile', 'image', 'videoUrl', 'priceSource', 'heroCtaLink', 'registerCtaLink']);
+const urlFields = new Set(['href', 'logo', 'portrait', 'contactPortrait', 'qr', 'desktop', 'mobile', 'image', 'mark', 'videoUrl', 'priceSource', 'heroCtaLink', 'registerCtaLink']);
 const numericFields = new Set(['price', 'old', 'discount', 'quantity', 'domestic', 'international']);
 
 export function editableVideos(entry) {
@@ -105,10 +105,13 @@ export async function prepareAdminEdit(section, id, data) {
       const videoName = text(item.videoName, 'tên video', 160);
       const videoDescription = text(item.videoDescription, 'mô tả video');
       const source = parseVideoSource(item.videoSource);
+      const action = item.action ?? 'consult';
+      const mark = link(item.mark ?? '', 'ảnh đại diện video');
       if ((service && !Object.hasOwn(planGroups, service)) || !discoverTitle || !videoName || !(source.youtube || source.videoUrl)) {
         return bad('dịch vụ, tên hoặc link video');
       }
-      return { ...base, service, discoverTitle, videoName, videoDescription, ...source };
+      if (!['consult', 'tammi'].includes(action)) return bad('hành động video');
+      return { ...base, service, discoverTitle, videoName, videoDescription, ...source, action, mark };
     });
     if (section === 'customServices' && new Set(items.map(item => item.slug)).size !== items.length) {
       throw new HttpError(400, 'Đường dẫn dịch vụ đã được sử dụng. Hãy nhập đường dẫn khác.');
@@ -124,10 +127,10 @@ export async function prepareAdminEdit(section, id, data) {
     return bad('dữ liệu cần sửa');
   }
 
-  const storage = section === 'hero' ? 'home' : section === 'contact' ? 'contact' : 'services';
+  const storage = editStorage(section);
   const [row] = await db()`SELECT data FROM site_content WHERE section = ${storage}`;
   if (!row) throw new Error('Run npm run db:init');
-  if (storage === 'contact' || storage === 'home') return { storage, clean: validateSection(storage, { ...row.data, ...data }) };
+  if (storage === 'contact' || storage === 'home') return { storage, clean: validateSection(storage, { ...defaults[storage], ...row.data, ...data }) };
 
   if (!row.data.some(item => item.id === id)) throw new HttpError(404, 'Không tìm thấy dịch vụ.');
   let changes = data;
@@ -148,8 +151,8 @@ export function validateSection(section, data) {
     if (!object(record)) return bad(section);
     const result = {};
     for (const key of Object.keys(template)) {
-      const value = record[key];
-      if (key === 'enabled') {
+      const value = key === 'logoOverlay' ? record[key] ?? false : record[key];
+      if (key === 'enabled' || key === 'logoOverlay') {
         if (typeof value !== 'boolean') return bad(key);
         result[key] = value;
       } else if (key === 'id') {
@@ -180,6 +183,6 @@ export function validateSection(section, data) {
     return items;
   }
   const result = validate(data, sample);
-  if (section === 'contact' && (!emailValid(result.email) || !phoneValid(result.hotline))) return bad('email / hotline');
+  if (section === 'contact' && (!emailValid(result.email) || !emailValid(result.publicEmail) || !phoneValid(result.hotline))) return bad('email / hotline');
   return result;
 }

@@ -39,16 +39,20 @@ export async function initialize(sql = db()) {
 export async function allContent() {
   const sections = [...Object.keys(defaults), ...optionalSections];
   const rows = await db()`SELECT section, data, revision FROM site_content WHERE section = ANY(${sections}::text[])`;
-  if (!Object.keys(defaults).every(section => rows.some(row => row.section === section))) {
+  if (!Object.keys(defaults).filter(section => !optionalSections.includes(section)).every(section => rows.some(row => row.section === section))) {
     throw new Error('Run npm run db:init');
   }
   const content = Object.fromEntries(rows.map(row => [row.section, row]));
+  // Đọc được nội dung cũ trước khi chạy lệnh nâng cấp, không ghi đè database.
+  for (const section of ['contact', 'home']) content[section].data = { ...defaults[section], ...content[section].data };
+  content.banners.data = content.banners.data.map(item => ({ logoOverlay: false, ...item }));
   const fallback = {
     pageVisibility: pageVisibilityDefaults,
     pageBlocks: [],
     customServices: [],
-    videos: serviceVideos(content.services.data)
+    videos: defaults.videos ?? serviceVideos(content.services.data)
   };
   for (const section of optionalSections) content[section] ??= { section, data: fallback[section], revision: 0 };
+  content.videos.data = content.videos.data.map(item => ({ action: 'consult', mark: '', ...item }));
   return content;
 }

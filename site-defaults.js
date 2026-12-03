@@ -1,33 +1,35 @@
-// Nội dung khởi tạo từ bản website đã duyệt.
+// Nội dung mặc định từ bản tĩnh anh Trí duyệt tháng 12/2026.
 export default {
   "contact": {
     "brand": "Viettel Đồng Nai",
     "person": "Trương Đình Trí",
-    "role": "Chuyên viên KHDN",
+    "role": "Chuyên viên tư vấn giải pháp số",
     "hotline": "0966 496 496",
     "email": "tritd3@gmail.com",
     "address": "2047 Nguyễn Ái Quốc, Khu phố Trung Dũng, Phường Trấn Biên, Thành phố Đồng Nai",
-    "logo": "viettel-logo.png",
+    "logo": "viettel-brand-lockup.png",
     "tagline": "Theo cách của bạn",
     "portrait": "truong-dinh-tri-van-phong.png",
     "qr": "tammi-qr.jpg",
-    "ticker": "Viettel Đồng Nai chuyên cung cấp các sản phẩm, dịch vụ: phần mềm quản lý bán hàng TENDOO, chữ ký số Viettel-CA, hợp đồng điện tử, hóa đơn điện tử, phần mềm kê khai bảo hiểm xã hội, Internet tốc độ cao, Sim Data 5G, Sim số đẹp Viettel."
+    "ticker": "Viettel Đồng Nai chuyên cung cấp các sản phẩm, dịch vụ: phần mềm quản lý bán hàng Tendoo, chữ ký số Viettel-CA, hợp đồng điện tử, hóa đơn điện tử, phần mềm kê khai bảo hiểm xã hội, internet tốc độ cao, truyền hình TV360, Home Camera, SIM data 5G, SIM số đẹp Viettel, thiết bị giám sát hành trình ô tô, hướng dẫn cài đặt và sử dụng ứng dụng TAMMI của Viettel.",
+    "contactPortrait": "truong-dinh-tri-polo-do.png",
+    "publicEmail": "tritd3@viettel.com.vn"
   },
   "home": {
     "pageTitle": "Viettel Đồng Nai — Bộ giải pháp chuyển đổi số",
     "metaDescription": "Khám phá Tendoo, chữ ký số, hợp đồng điện tử, hóa đơn điện tử và kê khai BHXH. Kết nối chuyên viên Viettel Đồng Nai qua TAMMI {hotline}.",
-    "heroEyebrow": "Đồng hành cùng doanh nghiệp kiến tạo xã hội số",
-    "heroTitle": "Kết nối giải pháp.",
-    "heroAccent": "Kinh doanh bứt phá.",
-    "heroIntro": "Bộ giải pháp chuyển đổi số Viettel dành cho hộ kinh doanh và doanh nghiệp. Khám phá, chọn đúng nhu cầu và nhận hướng dẫn tư vấn, đăng ký, sử dụng dịch vụ tận tình từ đội ngũ chuyên viên.",
-    "heroCta": "Khám phá giải pháp",
-    "heroCtaLink": "#solutions",
-    "registerCta": "Đăng ký tư vấn",
-    "registerCtaLink": "#register",
-    "miniMiddle": "01 điểm chạm",
-    "miniMiddleText": "Kết nối chuyên viên",
-    "miniLast": "TAMMI",
-    "miniLastText": "Đồng hành trực tiếp",
+    "heroEyebrow": "Tư vấn trực tiếp qua điện thoại hoặc chat, gọi video qua ứng dụng TAMMI",
+    "heroTitle": "Bạn chỉ cần chọn giải pháp.",
+    "heroAccent": "Việc còn lại đã có Viettel.",
+    "heroIntro": "Quản lý bán hàng, chữ ký số, hợp đồng điện tử, hóa đơn điện tử, kê khai BHXH, Internet Wi-Fi: chuyên viên Viettel Đồng Nai tư vấn và hướng dẫn bạn dùng đến khi thành thạo.",
+    "heroCta": "Nhận tư vấn ngay",
+    "heroCtaLink": "#form",
+    "registerCta": "Nhận tư vấn ngay",
+    "registerCtaLink": "#form",
+    "miniMiddle": "1 chuyên viên",
+    "miniMiddleText": "Đi cùng bạn từ lúc chọn đến lúc dùng",
+    "miniLast": "Gọi video",
+    "miniLastText": "Tư vấn trực tiếp, không cần đến cửa hàng",
     "bannerTitle": "POSTER MINH HỌA SẢN PHẨM",
     "solutionsEyebrow": "Hệ sinh thái giải pháp",
     "solutionsTitle": "Mỗi nhu cầu.\nMột bước tiến số.",
@@ -38,18 +40,20 @@ export default {
     "faqEyebrow": "GÓC HỎI ĐÁP",
     "faqTitle": "Giải đáp nhanh về các giải pháp",
     "registerEyebrow": "Kết nối chuyên viên",
-    "registerTitle": "Để lại thông tin.\nKết nối chuyên viên.",
-    "registerIntro": "Thông tin giúp chuyên viên chuẩn bị nội dung tư vấn phù hợp với doanh nghiệp của bạn.",
-    "contactBadge": "Kết nối để được tư vấn",
-    "contactIntro": "Viettel Đồng Nai luôn đồng hành cùng sự phát triển của doanh nghiệp bạn",
-    "qrLabel": "Quét mã kết nối TAMMI",
+    "registerTitle": "Nói với chúng tôi bạn đang cần gì.\nChuyên viên sẽ gọi lại cho bạn.",
+    "registerIntro": "Để lại số điện thoại, chuyên viên Viettel Đồng Nai sẽ liên hệ tư vấn đúng nhu cầu của bạn. Không ràng buộc, không phải đến cửa hàng.",
+    "contactBadge": "Kết nối ngay để được tư vấn",
+    "contactIntro": "Phản hồi trong giờ làm việc, tư vấn hoàn toàn miễn phí.",
+    "qrLabel": "Tải ứng dụng TAMMI, sau đó quét mã để kết nối chuyên viên.",
     "formTitle": "Đăng ký tư vấn",
-    "formButton": "Tôi muốn được tư vấn",
+    "formButton": "Nhận tư vấn miễn phí",
     "formConsent": "Tôi đồng ý để chuyên viên sử dụng thông tin trên nhằm liên hệ tư vấn và gửi email xác nhận đăng ký.",
     "thanksEyebrow": "LỜI CẢM ƠN",
     "thanksTitle": "VIETTEL TRÂN TRỌNG CẢM ƠN QUÝ KHÁCH HÀNG!",
-    "thanksMessage": "Viettel xin chân thành cảm ơn Quý Khách hàng, Quý Doanh nghiệp đã quan tâm, tin tưởng và lựa chọn sử dụng các sản phẩm, dịch vụ, giải pháp số của Viettel.\nSự tin tưởng và đồng hành của Quý Khách hàng, Quý Doanh nghiệp chính là động lực để Viettel không ngừng nâng cao chất lượng dịch vụ, mang đến những giải pháp công nghệ hiện đại, hiệu quả và phù hợp nhất với nhu cầu của Doanh nghiệp.\nKính chúc Quý Khách hàng, Quý Doanh nghiệp luôn dồi dào sức khỏe, thành công và kinh doanh ngày càng phát triển thịnh vượng!",
-    "thanksSlogan": "VIETTEL – ĐỒNG HÀNH CÙNG DOANH NGHIỆP KIẾN TẠO XÃ HỘI SỐ."
+    "thanksMessage": "Viettel xin chân thành cảm ơn quý khách hàng, quý doanh nghiệp đã quan tâm, tin tưởng và lựa chọn sử dụng các sản phẩm, dịch vụ, giải pháp số của Viettel.\nSự tin tưởng và đồng hành của quý khách hàng, quý doanh nghiệp chính là động lực để Viettel không ngừng nâng cao chất lượng dịch vụ, mang đến những giải pháp công nghệ hiện đại, hiệu quả và phù hợp nhất với nhu cầu của doanh nghiệp.\nKính chúc quý khách hàng, quý doanh nghiệp luôn dồi dào sức khỏe, thành công và kinh doanh ngày càng phát triển thịnh vượng!",
+    "thanksSlogan": "VIETTEL – ĐỒNG HÀNH CÙNG DOANH NGHIỆP KIẾN TẠO XÃ HỘI SỐ.",
+    "tammiCta": "Chat với chuyên viên qua TAMMI",
+    "miniFirstText": "Từ quản lý bán hàng đến Internet Wi-Fi"
   },
   "menu": [
     {
@@ -69,72 +73,106 @@ export default {
     {
       "id": "poster-1",
       "enabled": true,
-      "desktop": "posters/01.webp",
-      "mobile": "posters/01.webp",
-      "alt": "TENDOO – Quản lý bán hàng"
+      "desktop": "posters/01-clean.webp",
+      "mobile": "posters/01-clean.webp",
+      "alt": "TENDOO – Quản lý bán hàng",
+      "logoOverlay": true
     },
     {
       "id": "poster-2",
       "enabled": true,
-      "desktop": "posters/02.webp",
-      "mobile": "posters/02.webp",
-      "alt": "Chữ ký số Viettel-CA"
+      "desktop": "posters/02-clean.webp",
+      "mobile": "posters/02-clean.webp",
+      "alt": "Chữ ký số Viettel-CA",
+      "logoOverlay": true
     },
     {
       "id": "poster-3",
       "enabled": true,
-      "desktop": "posters/03.webp",
-      "mobile": "posters/03.webp",
-      "alt": "Hợp đồng điện tử V-Contract"
+      "desktop": "posters/03-clean.webp",
+      "mobile": "posters/03-clean.webp",
+      "alt": "Hợp đồng điện tử vContract",
+      "logoOverlay": true
     },
     {
       "id": "poster-4",
       "enabled": true,
-      "desktop": "posters/04.webp",
-      "mobile": "posters/04.webp",
-      "alt": "Hóa đơn điện tử"
+      "desktop": "posters/04-clean.webp",
+      "mobile": "posters/04-clean.webp",
+      "alt": "Hóa đơn điện tử",
+      "logoOverlay": true
     },
     {
       "id": "poster-5",
       "enabled": true,
-      "desktop": "posters/05.webp",
-      "mobile": "posters/05.webp",
-      "alt": "Kê khai bảo hiểm xã hội"
+      "desktop": "posters/05-phone.webp",
+      "mobile": "posters/05-phone.webp",
+      "alt": "Kê khai bảo hiểm xã hội",
+      "logoOverlay": true
     },
     {
       "id": "poster-6",
       "enabled": true,
-      "desktop": "posters/06.webp",
-      "mobile": "posters/06.webp",
-      "alt": "Internet Viettel"
+      "desktop": "posters/06-contact-bottom.webp",
+      "mobile": "posters/06-contact-bottom.webp",
+      "alt": "Internet Viettel",
+      "logoOverlay": true
     },
     {
       "id": "poster-7",
       "enabled": true,
-      "desktop": "posters/07.webp",
-      "mobile": "posters/07.webp",
-      "alt": "Combo Internet mua 1 được 3"
+      "desktop": "posters/07-phone.webp",
+      "mobile": "posters/07-phone.webp",
+      "alt": "Combo Internet mua 1 được 3",
+      "logoOverlay": true
+    },
+    {
+      "id": "poster-11",
+      "enabled": true,
+      "desktop": "posters/tv360-tagline-base.webp",
+      "mobile": "posters/tv360-tagline-base.webp",
+      "alt": "Truyền hình Viettel TV360",
+      "logoOverlay": true
+    },
+    {
+      "id": "poster-12",
+      "enabled": true,
+      "desktop": "posters/home-camera-phone.webp",
+      "mobile": "posters/home-camera-phone.webp",
+      "alt": "Home Camera Viettel",
+      "logoOverlay": true
+    },
+    {
+      "id": "poster-13",
+      "enabled": true,
+      "desktop": "posters/tendoo-van-tai-v5-phone.webp",
+      "mobile": "posters/tendoo-van-tai-v5-phone.webp",
+      "alt": "Tendoo Vận tải – Giám sát hành trình ô tô",
+      "logoOverlay": true
     },
     {
       "id": "poster-8",
       "enabled": true,
-      "desktop": "posters/09.webp",
-      "mobile": "posters/09.webp",
-      "alt": "SIM Data 5G Viettel"
+      "desktop": "posters/09-phone.webp",
+      "mobile": "posters/09-phone.webp",
+      "alt": "SIM Data 5G Viettel",
+      "logoOverlay": true
     },
     {
       "id": "poster-9",
       "enabled": true,
-      "desktop": "posters/08.webp",
-      "mobile": "posters/08.webp",
-      "alt": "Hòa mạng eSIM tận hưởng 5G siêu tốc"
+      "desktop": "posters/08-phone.webp",
+      "mobile": "posters/08-phone.webp",
+      "alt": "Hòa mạng eSIM tận hưởng 5G siêu tốc",
+      "logoOverlay": true
     },
     {
       "id": "poster-10",
       "enabled": true,
-      "desktop": "posters/10.webp",
-      "mobile": "posters/10.webp",
-      "alt": "TAMMI Viettel"
+      "desktop": "posters/10-clean.webp",
+      "mobile": "posters/10-clean.webp",
+      "alt": "TAMMI Viettel: Chat, Video call, Ưu đãi, Họp trực tuyến, Tham gia các nhóm cộng đồng và Thanh toán trực tuyến",
+      "logoOverlay": true
     }
   ],
   "services": [
@@ -143,8 +181,8 @@ export default {
       "enabled": true,
       "name": "Tendoo quản lý bán hàng",
       "label": "01. TENDOO – QUẢN LÝ BÁN HÀNG",
-      "title": "Bán hàng gọn hơn. Quản lý rõ hơn.",
-      "description": "Theo dõi hoạt động cửa hàng trong một không gian làm việc tập trung.",
+      "title": "Bán hàng gọn, sổ sách rõ.",
+      "description": "Quản lý đơn hàng, kho và doanh thu tại một nơi, để bạn biết hôm nay lời hay lỗ mà không cần ngồi ghi chép.",
       "benefits": "Quản lý hàng hóa và tồn kho\nTheo dõi bán hàng, doanh thu\nQuản lý thông tin khách hàng",
       "image": "tendoo-quan-ly-ban-hang.png",
       "alt": "Tendoo – Quản lý bán hàng: Bán hàng, quản lý hàng hóa, xem báo cáo",
@@ -163,8 +201,8 @@ export default {
       "enabled": true,
       "name": "Chữ ký số",
       "label": "02. VIETTEL-CA – CHỮ KÝ SỐ",
-      "title": "Ký số, kết nối công việc.",
-      "description": "Tư vấn lựa chọn hình thức ký số phù hợp với nhu cầu doanh nghiệp.",
+      "title": "Ký từ xa, không cần gặp mặt.",
+      "description": "Ký tờ khai, hồ sơ thuế và giao dịch điện tử ngay tại văn phòng, tiết kiệm thời gian đi lại.",
       "benefits": "Ký số tài liệu điện tử\nPhục vụ giao dịch điện tử\nTư vấn đăng ký và sử dụng",
       "image": "chu-ky-so-viettel-ca-mysign.png",
       "alt": "Chữ ký số – Viettel-CA / MySign: Chọn tài liệu, xác thực, ký số",
@@ -183,8 +221,8 @@ export default {
       "enabled": true,
       "name": "Hợp đồng điện tử",
       "label": "03. V-CONTRACT – HỢP ĐỒNG ĐIỆN TỬ",
-      "title": "Kết nối đối tác qua hợp đồng số.",
-      "description": "Hỗ trợ doanh nghiệp tổ chức quy trình ký và quản lý hợp đồng điện tử.",
+      "title": "Ký hợp đồng trong ngày, không cần in giấy.",
+      "description": "Soạn, gửi và ký hợp đồng trực tuyến, lưu trữ gọn gàng và dễ tìm lại khi cần.",
       "benefits": "Khởi tạo và ký trực tuyến\nQuản lý hợp đồng tập trung\nTra cứu hồ sơ thuận tiện",
       "image": "hop-dong-dien-tu-vcontract.png",
       "alt": "vContract – Hợp đồng điện tử: Tạo hợp đồng, trình ký, tra cứu",
@@ -203,8 +241,8 @@ export default {
       "enabled": true,
       "name": "Hóa đơn điện tử",
       "label": "04. S-INVOICE – HÓA ĐƠN ĐIỆN TỬ",
-      "title": "Hóa đơn điện tử, quản lý thuận tiện.",
-      "description": "Đồng hành cùng doanh nghiệp trong quá trình sử dụng hóa đơn điện tử.",
+      "title": "Xuất hóa đơn đúng quy định, nhanh gọn.",
+      "description": "Lập và gửi hóa đơn cho khách chỉ trong vài thao tác, hạn chế sai sót và không lo thất lạc.",
       "benefits": "Lập và phát hành hóa đơn\nTra cứu, quản lý hóa đơn\nTư vấn quy trình sử dụng",
       "image": "hoa-don-dien-tu-sinvoice.png",
       "alt": "SInvoice – Hóa đơn điện tử: Lập hóa đơn, gửi khách hàng, quản lý",
@@ -223,8 +261,8 @@ export default {
       "enabled": true,
       "name": "Phần mềm kê khai BHXH",
       "label": "05. V-BHXH – KÊ KHAI BHXH",
-      "title": "Kê khai thuận tiện hơn mỗi ngày.",
-      "description": "Hỗ trợ doanh nghiệp chuẩn bị và quản lý hồ sơ bảo hiểm xã hội điện tử.",
+      "title": "Kê khai bảo hiểm cho nhân viên, giảm bớt thủ tục.",
+      "description": "Làm hồ sơ và kê khai bảo hiểm xã hội trực tuyến, đỡ phải chạy lên cơ quan bảo hiểm nhiều lần.",
       "benefits": "Lập hồ sơ kê khai điện tử\nQuản lý hồ sơ tập trung\nHướng dẫn thao tác sử dụng",
       "image": "ke-khai-bhxh-viettel.png",
       "alt": "vBHXH – Kê khai bảo hiểm xã hội: Chuẩn bị hồ sơ, kê khai, theo dõi",
@@ -243,8 +281,8 @@ export default {
       "enabled": true,
       "name": "Internet Doanh nghiệp",
       "label": "06. FTTH- INTERNET DOANH NGHIỆP",
-      "title": "Gói cước Internet Doanh nghiệp Viettel – giải pháp tối ưu cho kết nối thành công",
-      "description": "",
+      "title": "Mạng ổn định để làm việc và kinh doanh mỗi ngày.",
+      "description": "Đường truyền cáp quang cho cửa hàng và văn phòng, để làm việc, bán hàng, thanh toán và họp trực tuyến không bị gián đoạn.",
       "benefits": "Đường truyền cáp quang, hỗ trợ công nghệ Wi-Fi 6\nTốc độ download/upload cao, giúp duy trì kết nối ổn định\nPhù hợp với nhu cầu của doanh nghiệp vừa và lớn",
       "image": "ftth-internet-doanh-nghiep.webp",
       "alt": "Kỹ thuật viên bên thiết bị mạng tại văn phòng",
@@ -3172,9 +3210,100 @@ export default {
       "name": "Camera an ninh"
     },
     {
+      "id": "interest-tracking",
+      "enabled": true,
+      "name": "Thiết bị giám sát hành trình ô tô"
+    },
+    {
       "id": "interest-4",
       "enabled": true,
       "name": "Sim Data 5G"
+    }
+  ],
+  "videos": [
+    {
+      "id": "tendoo",
+      "enabled": true,
+      "service": "tendoo",
+      "discoverTitle": "Phần mềm quản lý bán hàng Tendoo",
+      "videoName": "Tendoo",
+      "videoDescription": "Giới thiệu nền tảng quản lý bán hàng Tendoo",
+      "youtube": "CXnZLTpXrwQ",
+      "videoUrl": "",
+      "action": "consult",
+      "mark": ""
+    },
+    {
+      "id": "viettel-ca",
+      "enabled": true,
+      "service": "viettel-ca",
+      "discoverTitle": "Chữ ký số Viettel-CA",
+      "videoName": "Viettel-CA",
+      "videoDescription": "Giới thiệu giải pháp chữ ký số Viettel-CA",
+      "youtube": "CqdghQxNee0",
+      "videoUrl": "",
+      "action": "consult",
+      "mark": ""
+    },
+    {
+      "id": "vcontract",
+      "enabled": true,
+      "service": "vcontract",
+      "discoverTitle": "Hợp đồng điện tử vContract",
+      "videoName": "vContract",
+      "videoDescription": "Giới thiệu giải pháp hợp đồng điện tử vContract",
+      "youtube": "Wc8Ta2D8wKU",
+      "videoUrl": "",
+      "action": "consult",
+      "mark": ""
+    },
+    {
+      "id": "sinvoice",
+      "enabled": true,
+      "service": "sinvoice",
+      "discoverTitle": "Hóa đơn điện tử S-Invoice",
+      "videoName": "S-Invoice",
+      "videoDescription": "Giới thiệu giải pháp hóa đơn điện tử S-Invoice",
+      "youtube": "Fcyo4HGxJiM",
+      "videoUrl": "",
+      "action": "consult",
+      "mark": ""
+    },
+    {
+      "id": "vbhxh",
+      "enabled": true,
+      "service": "vbhxh",
+      "discoverTitle": "Phần mềm kê khai BHXH",
+      "videoName": "V-BHXH",
+      "videoDescription": "Giới thiệu phần mềm kê khai bảo hiểm xã hội",
+      "youtube": "",
+      "videoUrl": "https://media.vietteltelecom.vn/upload/video_cskh/ae/5f/fa/56cd326358f849917fb70d33e8339021c263ded1.mp4",
+      "action": "consult",
+      "mark": ""
+    },
+    {
+      "id": "ftth",
+      "enabled": true,
+      "service": "ftth",
+      "discoverTitle": "FTTH – Internet doanh nghiệp",
+      "videoName": "FTTH",
+      "videoDescription": "Video giới thiệu Internet doanh nghiệp Viettel",
+      "youtube": "",
+      "videoUrl": "videos/ftth-doanh-nghiep.mp4",
+      "action": "consult",
+      "mark": ""
+    },
+    {
+      "id": "video-tammi",
+      "enabled": true,
+      "service": "",
+      "discoverTitle": "Hướng dẫn tải và sử dụng ứng dụng TAMMI Viettel",
+      "videoName": "TAMMI Viettel",
+      "videoDescription": "Hướng dẫn tải và sử dụng ứng dụng TAMMI Viettel",
+      "youtube": "fkFN-ZUzwr8",
+      "videoUrl": "",
+      "action": "tammi",
+      "mark": "discover-tammi.png"
     }
   ]
 };

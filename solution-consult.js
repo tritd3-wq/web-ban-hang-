@@ -10,7 +10,7 @@ export function setupConsult(content) {
   popup.setAttribute('aria-labelledby', 'scTitle');
   popup.innerHTML = `<button type="button" class="sc-close" aria-label="Đóng đăng ký tư vấn">×</button><h2 id="scTitle"></h2>
     <div class="sc-layout"><div><form id="scForm"><label>Họ và tên *<input name="name" required minlength="2" maxlength="100" autocomplete="name"></label>
-    <label>Số điện thoại (tùy chọn)<input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+    <label>Số điện thoại *<input name="phone" type="tel" required maxlength="30" autocomplete="tel"></label>
     <label>Email xác nhận *<input name="email" type="email" required maxlength="180" autocomplete="email"></label>
     <label class="sc-consent"><input name="consent" type="checkbox" required><span></span></label>
     <label class="lead-bot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
@@ -56,7 +56,7 @@ export function setupConsult(content) {
       const phone = String(values.get('phone') || '').trim();
       const email = String(values.get('email') || '').trim();
       const products = current ? [current.service.id] : values.getAll('products');
-      if (!emailValid(email) || (phone && !phoneValid(phone)) || !products.length) {
+      if (!emailValid(email) || !phoneValid(phone) || !products.length) {
         status.textContent = !products.length ? 'Vui lòng chọn ít nhất một dịch vụ.' : 'Email hoặc số điện thoại chưa hợp lệ.';
         return;
       }

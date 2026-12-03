@@ -1,5 +1,5 @@
 import { byId, cash, el, request, sendJson } from './ui.js';
-import { adminFields, emailStatuses, leadStatuses, planGroups } from './site-model.js';
+import { adminFields, editStorage, emailStatuses, homeAreas, leadStatuses, planGroups } from './site-model.js';
 import { report } from './admin-toast.js';
 
 const nav = byId('adminNav');
@@ -10,7 +10,20 @@ const sections = {
 };
 const pageAreas = { posters: 'Poster minh họa sản phẩm', videos: 'Góc khám phá', faq: 'FAQ' };
 const labels = {
-  person: 'Tên chuyên viên', hotline: 'Hotline', email: 'Email liên hệ', address: 'Địa chỉ',
+  person: 'Tên chuyên viên', role: 'Chức danh', hotline: 'Hotline', email: 'Email nhận tư vấn', publicEmail: 'Email hiển thị trên website', address: 'Địa chỉ',
+  logo: 'Logo Viettel', contactPortrait: 'Ảnh tại phần liên hệ', enabled: 'Hiển thị', logoOverlay: 'Ghép logo lên poster',
+  pageTitle: 'Tiêu đề tab trình duyệt', metaDescription: 'Mô tả website',
+  heroCta: 'Nút nhận tư vấn ở đầu trang', tammiCta: 'Nút kết nối TAMMI', registerCta: 'Nút tư vấn trên menu',
+  miniFirstText: 'Mô tả dưới số giải pháp', miniMiddle: 'Thông tin ngắn thứ hai', miniMiddleText: 'Mô tả thông tin thứ hai',
+  miniLast: 'Thông tin ngắn thứ ba', miniLastText: 'Mô tả thông tin thứ ba',
+  solutionsEyebrow: 'Dòng giới thiệu dịch vụ', solutionsTitle: 'Tiêu đề khu dịch vụ', solutionsIntro: 'Mô tả khu dịch vụ', bannerTitle: 'Tiêu đề poster',
+  videoEyebrow: 'Dòng giới thiệu video', videoTitle: 'Tiêu đề khu video', videoIntro: 'Mô tả khu video',
+  registerEyebrow: 'Dòng giới thiệu liên hệ', registerTitle: 'Tiêu đề khu liên hệ', registerIntro: 'Mô tả khu liên hệ',
+  contactBadge: 'Nhãn kết nối chuyên viên', contactIntro: 'Lời cam kết', qrLabel: 'Hướng dẫn quét QR',
+  formTitle: 'Tiêu đề form', formButton: 'Nút gửi form', formConsent: 'Nội dung đồng ý liên hệ',
+  thanksEyebrow: 'Dòng giới thiệu lời cảm ơn', thanksTitle: 'Tiêu đề lời cảm ơn', thanksMessage: 'Lời cảm ơn (mỗi đoạn một dòng)', thanksSlogan: 'Thông điệp cuối lời cảm ơn',
+  label: 'Nhãn dịch vụ', benefits: 'Lợi ích (mỗi ý một dòng)', caption: 'Chú thích ảnh FTTH', steps: 'Các bước triển khai FTTH',
+  action: 'Hành động khi bấm tư vấn', mark: 'Ảnh nhận diện video (tùy chọn)',
   portrait: 'Ảnh đại diện', qr: 'Ảnh QR TAMMI', ticker: 'Nội dung chữ chạy', name: 'Tên gói', slug: 'Đường dẫn trang (để trống để tự tạo)', alt: 'Mô tả ảnh',
   heroEyebrow: 'Dòng giới thiệu phía trên tiêu đề', heroTitle: 'Tiêu đề chính',
   heroAccent: 'Dòng tiêu đề nhấn màu đỏ', heroIntro: 'Đoạn giới thiệu',
@@ -23,12 +36,14 @@ const labels = {
   international: 'Quốc tế tối thiểu (Mbps)', option: 'Loại IP / số Mesh Wi-Fi', question: 'Câu hỏi', answer: 'Câu trả lời'
 };
 const numberKeys = new Set(['price', 'old', 'discount', 'quantity', 'domestic', 'international']);
-const longKeys = new Set(['description', 'videoDescription', 'details', 'answer', 'ticker', 'heroIntro']);
-const imageKeys = new Set(['qr', 'image']);
+const longKeys = new Set(['description', 'videoDescription', 'details', 'answer', 'ticker', 'heroIntro', 'metaDescription', 'solutionsIntro', 'solutionsTitle', 'videoIntro', 'registerTitle', 'registerIntro', 'contactIntro', 'qrLabel', 'formConsent', 'thanksMessage', 'benefits']);
+const imageKeys = new Set(['qr', 'image', 'logo', 'portrait', 'contactPortrait', 'mark']);
+const booleanKeys = new Set(['enabled', 'logoOverlay']);
 const required = new Set(['person', 'hotline', 'email', 'address', 'qr', 'name',
   'alt', 'desktop', 'mobile', 'image', 'discoverTitle', 'videoName', 'price', 'vat', 'question', 'answer', 'heroTitle']);
 let content, section, draft, selected, pending = false, dirty = false, listPage = 1, planService = 'tendoo', planQuery = '';
 let imageMode = 'banners', imageService = 'tendoo', pageMode = 'visibility';
+let contactMode = 'contact-info', serviceMode = 'base', baseService = 'tendoo';
 let renderSequence = 0;
 
 function fail(error) {
@@ -79,7 +94,14 @@ function inputFor(key, record) {
     : section === 'pageBlocks' && key === 'description' ? 'Nội dung' : labels[key];
   const label = el('label', longKeys.has(key) ? 'wide' : '', labelText);
   let input;
-  if (key === 'group') {
+  if (booleanKeys.has(key)) {
+    input = el('input'); input.type = 'checkbox'; input.checked = record[key] === true;
+    label.classList.add('checkbox');
+  } else if (key === 'action') {
+    input = el('select');
+    input.add(new Option('Chọn dịch vụ và mở form tư vấn', 'consult'));
+    input.add(new Option('Mở QR kết nối TAMMI', 'tammi'));
+  } else if (key === 'group') {
     input = el('select');
     for (const [id, text] of Object.entries(planGroups[record.service])) input.add(new Option(text, id));
   } else if (key === 'service') {
@@ -88,7 +110,7 @@ function inputFor(key, record) {
     for (const service of content.services.data) input.add(new Option(service.name, service.id));
   } else {
     input = el(longKeys.has(key) ? 'textarea' : 'input');
-    if (input.tagName === 'INPUT') input.type = numberKeys.has(key) ? 'number' : key === 'email' ? 'email' : key === 'hotline' ? 'tel' : 'text';
+    if (input.tagName === 'INPUT') input.type = numberKeys.has(key) ? 'number' : ['email', 'publicEmail'].includes(key) ? 'email' : key === 'hotline' ? 'tel' : 'text';
     if (numberKeys.has(key)) {
       input.min = '0';
       input.max = key === 'discount' ? '100' : '10000000000';
@@ -96,11 +118,12 @@ function inputFor(key, record) {
     } else input.maxLength = 4000;
   }
   input.name = key;
-  input.value = record[key] ?? '';
+  if (!booleanKeys.has(key)) input.value = record[key] ?? '';
   input.required = required.has(key) || record.service === 'ftth' && (key === 'domestic' || key === 'international');
-  if (section === 'pageBlocks') input.required = key !== 'image';
+  if (section === 'pageBlocks' && pageMode === 'blocks') input.required = key !== 'image';
   if (section === 'customServices') input.required = key === 'name';
   if (section === 'videos' && key === 'videoSource') input.required = true;
+  if (booleanKeys.has(key)) input.required = false;
   if (['title', 'videoName', 'discoverTitle'].includes(key)) input.maxLength = 160;
   label.append(input);
   if (key === 'ticker') {
@@ -231,7 +254,11 @@ function fieldsFor(record, form) {
     if (!Object.hasOwn(record, key)) continue;
     if (key === 'service' && section !== 'videos') continue;
     if (['domestic', 'international', 'option'].includes(key) && record.service !== 'ftth') continue;
-    if (key === 'portrait') {
+    if (['desktop', 'mobile'].includes(key)) {
+      const value = el('input'); value.type = 'hidden'; value.name = key; value.value = record[key]; grid.append(value);
+      continue;
+    }
+    if (imageKeys.has(key)) {
       const value = el('input');
       value.type = 'hidden';
       value.name = key;
@@ -243,7 +270,6 @@ function fieldsFor(record, form) {
       continue;
     }
     grid.append(inputFor(key, record));
-    if (imageKeys.has(key)) grid.append(uploadControl([key], form));
   }
   if (Object.hasOwn(record, 'mobile')) grid.append(uploadControl(['desktop', 'mobile'], form));
   return form;
@@ -252,14 +278,16 @@ function fieldsFor(record, form) {
 function valuesFrom(record, form) {
   const next = { ...record };
   for (const [key, value] of new FormData(form)) {
+    if (typeof value !== 'string' || booleanKeys.has(key)) continue;
     next[key] = numberKeys.has(key) ? value === '' ? null : Number(value) : value.trim();
   }
+  for (const key of booleanKeys) if (Object.hasOwn(record, key)) next[key] = form.elements.namedItem(key).checked;
   return next;
 }
 
 async function save(data, control, action = section, id) {
   if (pending) return;
-  const storage = action === 'hero' ? 'home' : id ? 'services' : action;
+  const storage = editStorage(action);
   pending = control.disabled = true;
   report('Đang lưu…');
   try {
@@ -286,6 +314,8 @@ function newRecord() {
   })[section]);
   const record = { id: (section === 'customServices' ? 'dich-vu-' : '') + crypto.randomUUID(), enabled: true };
   for (const key of keys.filter(key => !['id', 'enabled'].includes(key))) record[key] = numberKeys.has(key) ? null : '';
+  if (section === 'banners') record.logoOverlay = false;
+  if (section === 'videos') { record.action = 'consult'; record.mark = ''; }
   if (section === 'plans') {
     record.service = planService;
     record.group = Object.keys(planGroups[planService])[0];
@@ -548,20 +578,25 @@ function render() {
   const panel = el('div', 'panel');
   host.replaceChildren(panel);
   if (section === 'leads') return leadEditor(panel, sequence);
-  if (section === 'contact') return recordEditor(panel, 'contact', draft);
+  if (section === 'contact') {
+    pick(panel, 'Phần liên hệ', [['contact-info', 'Thông tin liên hệ'], ['contact-images', 'Logo và ảnh'], ['contact-ticker', 'Nội dung chữ chạy']], contactMode, value => { contactMode = value; });
+    return recordEditor(panel, contactMode, content.contact.data);
+  }
   if (section === 'customServices') {
+    pick(panel, 'Quản lý dịch vụ', [['base', 'Dịch vụ có sẵn'], ['custom', 'Dịch vụ tự thêm']], serviceMode, value => { serviceMode = value; });
+    if (serviceMode === 'base') return serviceEditor(panel, 'service-content', baseService, value => { baseService = value; });
     panel.append(el('p', 'upload-note', 'Thêm dịch vụ để hiển thị trang chi tiết và nhận yêu cầu tư vấn.'));
   }
   if (section === 'videos') {
     panel.append(el('p', 'upload-note', 'Dán link hoặc ID YouTube, hoặc đường dẫn MP4. Bỏ chọn Hiển thị để ẩn video.'));
   }
   if (section === 'pageBlocks') {
-    pick(panel, 'Quản lý trang khách', [['visibility', 'Ẩn/hiện khu vực'], ['hero', 'Nội dung đầu trang'], ['blocks', 'Khối nội dung']], pageMode, value => {
+    pick(panel, 'Quản lý trang khách', [['visibility', 'Ẩn/hiện khu vực'], ...Object.entries(homeAreas), ['blocks', 'Khối nội dung']], pageMode, value => {
       pageMode = value;
       draft = structuredClone(content.pageBlocks.data);
     });
     if (pageMode === 'visibility') return pageVisibilityEditor(panel);
-    if (pageMode === 'hero') return recordEditor(panel, 'hero', content.home.data);
+    if (Object.hasOwn(homeAreas, pageMode)) return recordEditor(panel, pageMode, content.home.data);
     panel.append(el('p', 'upload-note', 'Các khối hiển thị ngay trước phần đăng ký tư vấn.'));
   }
   if (section === 'banners') {

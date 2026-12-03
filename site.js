@@ -1,4 +1,6 @@
 import defaults from './site-defaults.js';
+import { posterLayouts } from './poster-layouts.js';
+import { setupNavigation, visitSection } from './navigation.js';
 import { byId, digits, el, lines, request } from './ui.js';
 import { setupConsult } from './solution-consult.js';
 import { pricingDialog } from './pricing.js';
@@ -19,53 +21,48 @@ function updateContact({ contact, home, menu }) {
   const logo = select('nav .logo');
   logo.setAttribute('aria-label', contact.brand);
   logo.querySelector('img').src = contact.logo;
-  logo.querySelector('img').alt = contact.brand;
-  write('nav .logo small', contact.tagline);
+  logo.querySelector('img').alt = contact.brand + ' – ' + contact.tagline;
   select('nav .links').replaceChildren(...menu.map(item => {
-    const anchor = el('a', '', item.label);
-    anchor.href = item.href;
-    return anchor;
+    const anchor = el('a', '', item.label); anchor.href = item.href; return anchor;
   }));
-  const navCta = select('nav .btn');
-  navCta.href = home.registerCtaLink;
-  navCta.textContent = home.registerCta;
+  const navCta = byId('register-nav');
+  navCta.href = home.registerCtaLink; navCta.textContent = home.registerCta;
   const heroCta = select('.hero .actions .btn');
-  heroCta.href = home.heroCtaLink;
-  heroCta.textContent = home.heroCta;
+  heroCta.href = home.heroCtaLink; heroCta.textContent = home.heroCta;
+  const tammiCta = select('.hero .actions .secondary');
+  tammiCta.href = '#tammi-contact';
+  const tammiMark = el('img');
+  tammiMark.src = 'discover-tammi.png'; tammiMark.alt = ''; tammiMark.width = tammiMark.height = 20;
+  tammiCta.replaceChildren(home.tammiCta, ' ', tammiMark);
   write('.hero-brand', contact.brand.toLocaleUpperCase('vi'));
   write('.portrait .name > strong', contact.brand);
   write('.portrait-person-name', contact.person);
+  write('.portrait-role', contact.role);
   const photo = select('.portrait > img');
-  photo.src = contact.portrait;
-  photo.alt = contact.person + ' – ' + contact.brand;
+  photo.src = contact.portrait; photo.alt = contact.person + ' – ' + contact.brand;
+  const contactPhoto = select('.register-contact-photo img');
+  contactPhoto.src = contact.contactPortrait; contactPhoto.alt = contact.person + ' tại ' + contact.brand;
   const qr = select('.register-qr');
-  qr.src = contact.qr;
-  qr.alt = 'Mã QR TAMMI của ' + contact.person;
+  qr.src = contact.qr; qr.alt = 'Mã QR TAMMI của ' + contact.person;
   write('.connect-info h3', contact.person);
+  write('.contact-role', contact.role);
   write('.footer-contact h2', contact.brand.toLocaleUpperCase('vi'));
-  write('.footer-contact p:first-of-type strong', [contact.person, contact.role].filter(Boolean).join(' - '));
-  write('.footer-contact p:last-child strong', 'Địa chỉ: ' + contact.address);
-  const contactEmail = el('a', '', contact.email);
-  contactEmail.href = 'mailto:' + contact.email;
-  const footer = select('.footer-contact');
-  const emailLine = el('p', '', 'Email: ');
-  emailLine.append(contactEmail);
-  footer.insertBefore(emailLine, footer.lastElementChild);
-
-  const phones = [
-    ['.hero .actions .secondary', '', ''], ['.portrait .name a', 'span', ''],
-    ['.connect-phone', '', 'Hotline '], ['.footer-contact a[href^="tel:"]', 'strong', ''],
-    ['#floatingCall', '.floating-call-copy strong', '']
-  ];
-  for (const [selector, textSelector, prefix] of phones) {
-    const link = select(selector);
-    link.href = 'tel:' + digits(contact.hotline);
+  write('.footer-person strong', contact.person);
+  write('.footer-role strong', contact.role);
+  write('.footer-address strong', 'Địa chỉ: ' + contact.address);
+  const contactEmail = select('.footer-email a');
+  contactEmail.textContent = contact.publicEmail; contactEmail.href = 'mailto:' + contact.publicEmail;
+  for (const [selector, textSelector, prefix] of [
+    ['.portrait .name a', 'span', ''], ['.connect-phone', '', '☎ '],
+    ['.footer-contact a[href^="tel:"]', 'strong', ''], ['#floatingCall', '.floating-call-copy strong', '']
+  ]) {
+    const link = select(selector); link.href = 'tel:' + digits(contact.hotline);
     link.setAttribute('aria-label', 'Gọi ' + contact.hotline);
     (textSelector ? link.querySelector(textSelector) : link).textContent = prefix + contact.hotline;
   }
   select('.solution-banner').setAttribute('aria-label', 'Thông tin và dịch vụ ' + contact.brand);
   write('.solution-ticker-copy', [contact.brand, 'Địa chỉ: ' + contact.address,
-    'Hotline ' + contact.hotline, contact.ticker].filter(Boolean).join('. '));
+    'Điện thoại: ' + contact.hotline, contact.ticker].filter(Boolean).join('. '));
 }
 
 function updateHome({ home, contact, services, customServices = [] }) {
@@ -73,10 +70,10 @@ function updateHome({ home, contact, services, customServices = [] }) {
   select('meta[name=description]').content = home.metaDescription.replaceAll('{hotline}', contact.hotline);
   write('.hero .eyebrow', home.heroEyebrow);
   const title = select('.hero h1');
-  title.replaceChildren(home.heroTitle, el('br'), el('em', '', home.heroAccent));
+  title.replaceChildren(el('span', 'hero-title-first', home.heroTitle), el('br'), el('em', '', home.heroAccent));
   write('.hero .lead', home.heroIntro);
   const [first, second, third] = select('.hero .mini').children;
-  first.querySelector('b').textContent = String(services.length + customServices.length).padStart(2, '0');
+  first.replaceChildren(el('b', '', (services.length + customServices.length) + ' giải pháp'), home.miniFirstText);
   second.replaceChildren(el('b', '', home.miniMiddle), home.miniMiddleText);
   third.replaceChildren(el('b', '', home.miniLast), home.miniLastText);
 
@@ -92,7 +89,7 @@ function updateHome({ home, contact, services, customServices = [] }) {
     '.register-contact .eyebrow': home.registerEyebrow,
     '.register-intro': home.registerIntro,
     '.connect-badge': home.contactBadge,
-    '.connect-info p': home.contactIntro,
+    '.contact-message em': home.contactIntro,
     '.connect-qr p': home.qrLabel,
     '#form h3': home.formTitle,
     '#submit': home.formButton,
@@ -117,34 +114,38 @@ function updateHome({ home, contact, services, customServices = [] }) {
   select('.thanks-slogan').replaceChildren(emoji('❤️'), ' ' + home.thanksSlogan);
 }
 
-function renderPosters(banners) {
+function renderPosters(banners, logo) {
   const stage = select('.poster-stage');
-  const gallery = select('.poster-gallery');
-  if (!banners.length) {
-    gallery.hidden = true;
-    return;
-  }
-  const pictures = banners.map((item, index) => {
-    const picture = el('picture');
-    const source = el('source');
-    source.media = '(max-width: 768px)';
-    source.srcset = item.mobile;
-    const image = el('img');
-    image.src = item.desktop;
-    image.alt = item.alt;
-    image.decoding = 'async';
+  select('.poster-gallery').hidden = !banners.length;
+  const slides = banners.map((item, index) => {
+    const slide = el('div', 'poster-slide'); slide.hidden = index !== 0;
+    const layout = item.logoOverlay && posterLayouts[item.id];
+    if (layout) {
+      slide.setAttribute('style', layout.style);
+      // SVG/trang trí đóng gói trong mã nguồn, không nhận HTML từ admin.
+      slide.innerHTML = layout.decorations;
+    }
+    const picture = el('picture'); const source = el('source');
+    source.media = '(max-width: 768px)'; source.srcset = item.mobile;
+    const image = el('img'); image.src = item.desktop; image.alt = item.alt; image.decoding = 'async';
     if (index) image.loading = 'lazy';
-    picture.append(source, image);
-    picture.hidden = index !== 0;
-    return picture;
+    picture.append(source, image); slide.append(picture);
+    if (item.logoOverlay) {
+      const brand = el('span', layout?.brandClass || 'poster-brand');
+      brand.setAttribute('style', layout?.brandStyle || '--x:2%;--y:2%;--w:16%;--h:14%');
+      brand.setAttribute('aria-hidden', 'true');
+      for (const className of ['brand-word', 'brand-tag']) {
+        const mark = el('img', className); mark.src = logo; mark.alt = ''; brand.append(mark);
+      }
+      slide.append(brand);
+    }
+    return slide;
   });
-  stage.replaceChildren(...pictures);
-  if (pictures.length > 1) {
+  stage.replaceChildren(...slides);
+  if (slides.length > 1) {
     let index = 0;
     setInterval(() => {
-      pictures[index].hidden = true;
-      index = (index + 1) % pictures.length;
-      pictures[index].hidden = false;
+      slides[index].hidden = true; index = (index + 1) % slides.length; slides[index].hidden = false;
     }, 5000);
   }
 }
@@ -232,9 +233,13 @@ function renderServices({ services, plans, customServices = [] }, consult) {
     price.type = 'button';
     price.setAttribute('aria-haspopup', 'dialog');
     price.onclick = pricingDialog(service, plans.filter(plan => plan.service === service.id), consult);
-    const register = el('button', 'tendoo-consult', 'Tôi muốn được tư vấn');
+    const register = el('button', 'tendoo-consult', 'Nhận tư vấn miễn phí');
     register.type = 'button';
-    register.onclick = () => consult(service);
+    register.onclick = event => {
+      const checkbox = [...byId('choices').querySelectorAll('input')].find(input => input.value === service.id);
+      if (checkbox) checkbox.checked = true;
+      visitSection('form', event.currentTarget);
+    };
     actions.append(price, register);
     card.append(actions);
     cards.lastElementChild.append(card);
@@ -255,9 +260,13 @@ function renderServices({ services, plans, customServices = [] }, consult) {
     const actions = el('div', 'tendoo-actions');
     const details = el('a', '', 'Xem chi tiết');
     details.href = '/dich-vu/' + encodeURIComponent(service.slug);
-    const register = el('button', 'tendoo-consult', 'Tôi muốn được tư vấn');
+    const register = el('button', 'tendoo-consult', 'Nhận tư vấn miễn phí');
     register.type = 'button';
-    register.onclick = () => consult(service);
+    register.onclick = event => {
+      const checkbox = [...byId('choices').querySelectorAll('input')].find(input => input.value === service.id);
+      if (checkbox) checkbox.checked = true;
+      visitSection('form', event.currentTarget);
+    };
     actions.append(details, register);
     card.append(actions);
     cards.lastElementChild.append(card);
@@ -307,10 +316,11 @@ function renderDiscovery(items, services) {
       video.setAttribute('aria-label', 'Video giới thiệu ' + item.videoName);
       media.replaceChildren(video);
     }
-    byId('discoverConsult').onclick = () => {
+    byId('discoverConsult').onclick = event => {
+      if (item.action === 'tammi') return visitSection('tammi-contact', event.currentTarget);
       const checkbox = [...byId('choices').querySelectorAll('input')].find(input => input.value === item.service);
       if (checkbox) checkbox.checked = true;
-      byId('form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      visitSection('form', event.currentTarget);
     };
   }
   for (const [index, item] of items.entries()) {
@@ -319,7 +329,13 @@ function renderDiscovery(items, services) {
     const label = el('span');
     label.append(el('strong', '', String(index + 1).padStart(2, '0') + '. ' + item.discoverTitle));
     button.append(label);
-    if (item.service) {
+    if (item.mark) {
+      const mark = el('span', 'discover-wordmark');
+      mark.style.cssText = 'display:grid;place-items:center;background:none';
+      const image = el('img', 'discover-custom-mark');
+      image.src = item.mark; image.alt = ''; image.width = image.height = 40;
+      mark.append(image); button.append(mark);
+    } else if (item.service) {
       const mark = el('span', 'discover-wordmark discover-brand-' + styleMap[item.service][2]);
       mark.setAttribute('aria-hidden', 'true');
       button.append(mark);
@@ -352,9 +368,10 @@ if (!faq.length) hiddenAnchors.add('#faq');
 if (!videos.length) hiddenAnchors.add('#discover');
 updateContact({ ...content, menu: content.menu.filter(item => !hiddenAnchors.has(item.href)) });
 updateHome(content);
-renderPosters(posters);
+renderPosters(posters, content.contact.logo);
 renderFaq(faq);
 renderPageBlocks(content.pageBlocks ?? []);
 const consult = setupConsult(content);
 renderServices(content, consult);
 renderDiscovery(videos, content.services);
+setupNavigation();

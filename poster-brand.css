@@ -1,0 +1,17 @@
+.logo img{display:block;width:170px;height:auto;object-fit:contain}
+.poster-slide{position:absolute;inset:0}
+.poster-slide[hidden]{display:none}
+.poster-brand{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);background:transparent;display:grid;place-items:center;pointer-events:none}
+.poster-stage .poster-brand img{position:absolute;left:50%;top:50%;width:90%;height:auto;aspect-ratio:426/148;transform:translate(-50%,-50%);object-fit:contain;animation:none}
+.poster-brand .brand-word{clip-path:inset(0 0 40% 0)}
+.poster-brand .brand-tag{clip-path:inset(60% 0 0 0)}
+.poster-brand.dark .brand-tag,.poster-brand.white img{filter:brightness(0) invert(1)}
+@media(max-width:600px){.logo img{width:138px}}
+.poster-brand{background:transparent;isolation:isolate}
+.poster-brand::before{display:none}
+
+.tv360-tagline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+
+.tammi-wall-tagline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;filter:brightness(var(--poster-brightness,1))}
+
+.poster-stage .tammi-features{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;clip-path:inset(20% 0 0 52%);filter:brightness(var(--poster-brightness,1));pointer-events:none}

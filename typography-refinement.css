@@ -1,0 +1,35 @@
+/* Vietnamese font family verified against the supplied Viettel font archive. */
+body,button,input,select,textarea,dialog,table{font-family:'FS PF BeauSans Pro',Arial,sans-serif}
+body{line-height:1.6;word-spacing:normal;font-kerning:normal}
+button,input,select,textarea{letter-spacing:normal;word-spacing:normal}
+h1,h2,h3,h4,.card h3{letter-spacing:normal;line-height:1.3}
+.hero h1{letter-spacing:normal;line-height:1.25}
+p,li,label,td,th{word-spacing:normal;letter-spacing:normal}
+.eyebrow,.discover-eyebrow,.faq-eyebrow,.num,.thanks-eyebrow{letter-spacing:.1em;line-height:1.5}
+.card p,.tendoo-benefits,.register-contact p,.sc-description{line-height:1.65}
+.tendoo-actions{align-items:stretch}
+.tendoo-actions>a,.tendoo-actions>button{display:flex;align-items:center;justify-content:center;line-height:1.35;min-height:48px;text-align:center}
+input,select,textarea{line-height:1.5}
+textarea{font:inherit}
+#ftthPricing{font-family:'FS PF BeauSans Pro',Arial,sans-serif}
+.poster-slide>img{filter:brightness(var(--poster-brightness,1))}
+@media(max-width:600px){h2,h3{overflow-wrap:break-word}.hero h1{line-height:1.3}.eyebrow,.num{letter-spacing:.075em}}
+
+/* Consistent Vietnamese typesetting across content, forms and price dialogs. */
+body{font-synthesis:none}
+h1,h2,h3,h4,h5,h6,p,li,label,legend,td,th,caption,button,input,select,textarea{font-family:'FS PF BeauSans Pro',Arial,sans-serif}
+h1,h2,h3,h4,h5,h6{font-style:normal;word-spacing:normal}
+p,li,label,legend,td,th,caption{letter-spacing:normal;word-spacing:normal}
+#cards .tendoo-feature>p,#cards .tendoo-benefits,.thanks-message p,.footer-contact p{line-height:1.7}
+.form label,.form legend,.form .choices label{line-height:1.6}
+.form .choices label{align-items:flex-start}
+.form .choices input[type=checkbox]{margin-top:.3em}
+dialog p,dialog li,dialog td,dialog th{line-height:1.6}
+dialog :is(h2,h3,h4){line-height:1.35}
+dialog .pricing-vat-note{font-weight:400;line-height:1.5}
+#ftthPricing .ftth-vat-note{line-height:1.65}
+.footer-contact p:last-child,.thanks-message p:last-child{margin-bottom:0}
+@media(max-width:600px){
+ .form label,.form legend,dialog label,dialog td,dialog th{font-size:14px}
+ .thanks-message p,.footer-contact p{line-height:1.75}
+}

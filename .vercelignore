@@ -1,2 +1,7 @@
 /downloads
 /Tendoo_Email_AppsScript.gs
+# Bản sao lưu và công cụ kiểm thử chỉ dùng ở máy phát triển.
+backups/
+tests/
+test-results/
+.env*

@@ -1,24 +1,34 @@
-# Phạm vi quản trị và nghiệm thu
+# Phạm vi quản trị và nghiệm thu — giao diện tháng 12/2026
 
-Website có một trang công khai và các popup. Danh mục gồm Tendoo, Viettel-CA, V-Contract, S-Invoice, V-BHXH và FTTH. SIM Data 5G xuất hiện trong poster và lựa chọn tư vấn. Trang /admin có bảy mục.
+Website gồm trang chủ, sáu popup báo giá và các trang dịch vụ tự thêm. Dữ liệu mặc định: 6 dịch vụ, 159 gói/thiết bị, 13 poster, 7 video, 11 lựa chọn tư vấn, 5 FAQ mặc định ẩn. Admin có 8 mục.
 
-| Trang hoặc phần hiện có | Dữ liệu hay thao tác đang tĩnh | Chức năng trong admin | Cách kiểm tra |
+| Phần hiện có | Nội dung/thao tác | Quản lý trong admin | Cách đối chiếu trang khách |
 | --- | --- | --- | --- |
-| Liên hệ, thanh chạy, QR TAMMI, chân trang, nút gọi | Tên chuyên viên, hotline, email, địa chỉ, chữ chạy, ảnh đại diện và QR | Liên hệ | Chọn file thay ảnh đại diện, đổi hotline, nội dung chữ chạy hoặc QR rồi tải lại trang khách |
-| Poster và ảnh trên sáu thẻ giải pháp | Ảnh, mô tả ảnh, thứ tự poster | Ảnh & poster | Thay ảnh dịch vụ; thêm, ẩn, đổi thứ tự poster và kiểm tra nguồn ảnh điện thoại |
-| Góc khám phá | Tên, mô tả và nguồn video | Thêm, sửa, ẩn và sắp xếp trong Video | Thêm một video mới rồi tải lại và mở video đó |
-| Phần mở đầu trang chủ | Dòng giới thiệu, tiêu đề chính, dòng nhấn và đoạn giới thiệu | Trang khách → Nội dung đầu trang | Sửa cả bốn trường, lưu và tải lại trang khách để đối chiếu |
-| Khu poster, Góc khám phá, FAQ và nội dung bổ sung | Trạng thái hiển thị và danh sách khối trước mục tư vấn | Trang khách | Thử ẩn/bật cả khu và thêm, sửa, ẩn một khối có ảnh |
-| Sáu bảng giá | Gói theo nhóm, giá/giá gốc, thời hạn, thông số riêng, thiết bị Tendoo | Thêm, sửa, ẩn, sắp xếp, lọc theo dịch vụ | Sửa giá, thêm gói, ẩn gói; kiểm tra popup và chọn Mua ngay |
-| FAQ | 5 câu hỏi và trả lời | Thêm, sửa, ẩn, sắp xếp | Tải lại, kiểm tra câu hỏi, đáp án, thứ tự |
-| Form chính và popup theo gói | Gửi thủ công qua TAMMI/email, chưa có danh sách lưu | Nhận yêu cầu, xem mã và trạng thái email, cập nhật xử lý | Thử email lỗi, bỏ trống điện thoại, giới hạn gửi, mã xác nhận, kết quả Resend |
+| Header, ảnh chuyên viên, QR, footer, nút gọi | Logo, tên, chức danh, hotline, hai email, địa chỉ và ảnh | Liên hệ → Thông tin liên hệ / Logo và ảnh | Đổi hotline/logo/ảnh; tải lại và đối chiếu header, poster, liên hệ, footer, nút gọi |
+| Chữ chạy | Dịch vụ và thông điệp sau thông tin liên hệ tự động | Liên hệ → Nội dung chữ chạy | Sửa rồi tải lại; tên đơn vị, địa chỉ, hotline lấy từ thông tin liên hệ |
+| Đầu trang | Tiêu đề, mô tả, nút điều hướng, thông tin ngắn | Trang khách → Đầu trang và nút điều hướng | Lưu rồi tải lại; các phần khác không bị đổi |
+| Giới thiệu dịch vụ, poster, video | Tiêu đề, mô tả từng khu vực | Các phần tương ứng trong Trang khách | Sửa từng phần và đối chiếu đúng khu vực |
+| Poster, ảnh trên sáu thẻ dịch vụ | WebP desktop/mobile, mô tả, ghép logo, ẩn và thứ tự | Ảnh & poster | Thay file, thêm/ẩn/sắp xếp/xóa; kiểm tra hai nguồn ảnh và tự chuyển |
+| Góc khám phá | Tên, mô tả, nguồn, ảnh nhận diện, mở form/QR | Video | Thêm/ẩn/sắp xếp/xóa; video TAMMI mở đúng QR |
+| Thẻ dịch vụ và trang riêng | Nội dung dịch vụ có sẵn; thêm/xóa dịch vụ có trang riêng | Dịch vụ | Sửa/ẩn/bật lại; kiểm tra video và lựa chọn tư vấn; mở trang tự thêm |
+| Sáu popup báo giá | Giá, thời hạn, mô tả, nhóm, thông số, thêm/ẩn/sắp xếp/xóa | Gói cước | Thêm/sửa/ẩn/xóa rồi mở lại popup; mua nhận đúng gói |
+| Liên hệ/form và lời cảm ơn | Tiêu đề, mô tả, cam kết, hướng dẫn QR, nút gửi và lời cảm ơn | Các phần tương ứng trong Trang khách | Lưu từng phần, tải lại và đối chiếu |
+| FAQ và khối nội dung | Câu hỏi/trả lời, thông báo trước form, bật/tắt cả khu | FAQ và Trang khách | Bật FAQ, thêm rồi ẩn/xóa nội dung và kiểm tra lại |
+| Form chính và popup đăng ký | Họ tên, điện thoại/email bắt buộc, nhu cầu, gói đã chọn | Yêu cầu tư vấn | Gửi, nhận mã, tìm bản ghi, cập nhật trạng thái; thử email lỗi/gửi lặp |
+| Bốn nút trở về × | Nhớ vị trí cuộn và nút điều hướng trước đó | Hành vi giao diện | Thử Giải pháp, Trải nghiệm, form, TAMMI trên desktop/mobile; giữ dữ liệu đang nhập |
 
-## Kết quả kiểm tra
+## Kiểm thử cục bộ
 
-- Build thành công; các tham chiếu tài sản cục bộ đều có trong đầu ra. Dữ liệu khởi tạo gồm 10 poster, 5 FAQ, 6 dịch vụ và 159 mục gói hoặc thiết bị.
-- Đã chạy Chrome với khung nhìn 390 px. Đã kiểm tra đăng nhập sai/đúng, chặn API khi thiếu phiên, đăng xuất, sửa nội dung và tải lại trang khách để đối chiếu, thêm/sửa/ẩn/đổi thứ tự gói và poster, cập nhật FAQ, video và thông tin liên hệ.
-- Đã chạy câu lệnh PostgreSQL trên PGlite qua mô phỏng giao thức Neon. Khởi tạo lần hai giữ lại thay đổi đã lưu. Đã thử gửi cả form chính và popup theo gói, bỏ trống số điện thoại, từ chối email hoặc số điện thoại sai, giới hạn gửi, gửi lại cùng mã và cập nhật trạng thái xử lý.
-- Sharp tạo WebP thật ở 1600 px và 768 px từ ảnh thử nghiệm. Đã xác nhận upload hai ảnh qua API Blob mô phỏng, lưu hai URL và hiển thị bằng `picture` với nguồn điện thoại riêng.
-- Đã kiểm tra **Chưa cấu hình email**, **Gửi lỗi** và **Đã gửi** trên các phản hồi Resend mô phỏng, gồm lưu ID email và giữ bản ghi khi gửi thất bại.
+Lần chạy 03/12/2026: build thành công, 8 kiểm thử backend và 28 điểm kiểm tra browser đều đạt; không có lỗi JavaScript khi chạy. Đã kiểm tra 39 tham chiếu tài sản và đối chiếu đủ 159 giá mẫu với repo trước sửa. Máy local dùng Node.js 24.12.0; cấu hình triển khai vẫn là Node.js 22.x.
 
-Neon, Vercel Blob, Resend và Vercel Preview thật cần cấu hình và chạy lại các mục tương ứng trước khi bàn giao bản triển khai.
+- `npm test`: đăng nhập, lưu riêng phần, xung đột revision; xác thực form, đối chiếu gói, giới hạn gửi, chống gửi lặp; mô phỏng Resend gửi hai email/thiếu cấu hình/gửi lỗi; nâng cấp, chạy lại, khôi phục và hủy transaction khi nội dung thay đổi đồng thời.
+- `npm run build` rồi `npm run test:browser`: Chrome và API thật của ứng dụng với PostgreSQL PGlite cục bộ. Kiểm tra admin → tải lại trang khách, WebP 1600/768 px và giao diện 390/768/1440 px. Xem kết quả tại `test-results/browser.json` và ảnh PNG cùng thư mục.
+- Đã đối chiếu ảnh đầu trang với bản tĩnh mới và kiểm tra bố cục liên hệ trên điện thoại. Không thay đổi giá mẫu trong lần cập nhật giao diện.
+
+## Cần xác nhận trên môi trường triển khai
+
+Đã nâng cấp Neon anh Trí ngày 03/12/2026: 13 poster, 7 video; đối chiếu giữ nguyên cả 161 gói và 12 yêu cầu tư vấn đang có. Tên, hotline, email nhận tư vấn, địa chỉ, ảnh đại diện, QR, FAQ và menu cũ được bảo toàn. Bản sao lưu nội dung nằm trong backups/tri-layout-2026-12-1796273191043.json (ngoài Git), đồng thời lưu trong site_migrations.
+
+Upload Blob và gửi email trong kiểm thử dùng mô phỏng; chưa gửi email thật hoặc tạo Vercel Preview trong lần cập nhật này.
+
+Trên Preview riêng tư, chạy lệnh nâng cấp theo README, thử một ảnh thật và hai email kiểm thử, đối chiếu bản ghi/trạng thái trong admin. Khi đưa lên Production, dùng đúng DATABASE_URL và giữ file sao lưu do lệnh nâng cấp tạo ra. Email Đã gửi nghĩa là Resend chấp nhận và trả ID; lỗi thông báo cho chủ web được ghi log theo mã yêu cầu.

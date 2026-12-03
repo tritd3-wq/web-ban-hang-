@@ -20,7 +20,7 @@ export default route(async (req, res) => {
   const needs = field(input.needs ?? '', 2000);
   const planId = field(input.planId ?? '', 72);
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id) ||
-      name.length < 2 || !emailValid(email) || (phone && !phoneValid(phone)) ||
+      name.length < 2 || !emailValid(email) || !phoneValid(phone) ||
       input.consent !== true || input.website || !Array.isArray(input.products) || input.products.length > 100) {
     throw new HttpError(400, 'Vui lòng kiểm tra họ tên, email, số điện thoại và ô đồng ý.');
   }

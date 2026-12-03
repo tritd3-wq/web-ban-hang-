@@ -1,0 +1,224 @@
+/* Keep Vietnamese text and complete artwork readable across viewport sizes. */
+:root{--page-bottom-space:110px}
+body{padding-bottom:var(--page-bottom-space)}
+main,.hero>div,.signup>*,.head>*,.discover-layout>*,.discover-heading>*,.service-pair>*,.sc-layout>*{min-width:0}
+h1,h2,h3,h4,p,li,label,legend,button,.btn{overflow-wrap:break-word;word-break:normal}
+button,.btn{height:auto;white-space:normal;line-height:1.45}
+img,video,iframe{max-width:100%}
+.hero .portrait>img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;border-radius:24px 24px 0 0}
+.hero .portrait .name{position:static;width:100%;max-width:100%;margin:0;box-sizing:border-box;border-radius:0 0 20px 20px;box-shadow:none;padding:18px 20px;text-align:center}
+.hero .portrait .name span,.hero .portrait .name strong{white-space:normal}
+#cards .service-pair .tendoo-feature>.solution-image{object-fit:contain!important}
+#cards .service-pair .ftth-photo img{object-fit:contain;background:#fff}
+#cards .ftth-ad figcaption{min-height:36px;padding-block:8px;font-size:14px;line-height:1.5}
+#cards .service-pair .tendoo-feature .tendoo-actions>:is(a,button){height:auto;min-height:52px;line-height:1.4;padding:12px 10px}
+.discover-media img,.discover-media video{object-fit:contain}
+.discover-options .discover-option>span:first-child{min-width:0}
+.discover-options .discover-option strong{overflow-wrap:break-word}
+.footer-contact p,.footer-contact a,.sc-contact a{overflow-wrap:anywhere}
+#scForm label,#scForm .sc-consent,.sc-note,#scStatus,.sc-detail,.sc-plan p{font-size:14px;line-height:1.6}
+#solutionConsult .sc-close{font-family:inherit}
+dialog{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+dialog :is(header,.td-top,.ca-price-top,.vc-top,.si-top,.bh-top){gap:12px}
+dialog :is(header,.td-top,.ca-price-top,.vc-top,.si-top,.bh-top)>:is(h2,strong){min-width:0;overflow-wrap:anywhere;line-height:1.35}
+dialog button[aria-label^="Đóng"]{flex-shrink:0}
+#ftthPricing,#caPricing,#vcontractPricing,#sinvoicePricing,#bhxhPricing,#tendooPricing{max-height:100dvh}
+#ftthPricing .ftth-table-scroll{max-width:100%;overscroll-behavior-x:contain}
+#solutions:has(>.section-return:not([hidden]))>.head{padding-right:48px}
+#solutions>.section-return{right:0;top:0}
+@media(max-width:900px){
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .hero .portrait{width:min(100%,600px);margin-inline:auto}
+ .hero .hero-brand-group{width:100%}
+ .hero .actions{flex-wrap:wrap;gap:14px}
+ .hero .actions>.btn{flex-shrink:1;max-width:100%}
+}
+@media(max-width:800px){
+ .nav{height:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;padding-block:12px}
+ .nav .links{display:flex;grid-column:1/-1;grid-row:2;justify-content:center;flex-wrap:wrap;gap:12px 28px;font-size:15px;line-height:1.5}
+ .nav .logo{grid-column:1;grid-row:1;justify-self:start}
+ #register-nav{grid-column:2;grid-row:1;font-size:15px;white-space:normal;text-align:right;line-height:1.4;max-width:140px}
+ #solutions,#discover,#register,#form,#tammi-contact{scroll-margin-top:140px}
+ .head,.discover-heading{display:block}
+ .head p,.discover-heading p{max-width:none}
+}
+@media(max-width:600px){
+ .wrap{width:calc(100% - 28px)}
+ .hero .lead{font-size:18px;line-height:1.7}
+ .hero h1{font-size:clamp(24px,6.5vw,32px);line-height:1.35}
+ .hero .actions:has(>a[href="#tammi-contact"])>.btn{white-space:normal;min-height:48px;max-width:100%;font-size:16px;padding:12px 18px;flex-shrink:1}
+ .hero .mini{grid-template-columns:1fr!important;gap:16px!important}
+ .hero .mini>div{font-size:15px;line-height:1.6}
+ .hero .mini b{font-size:20px}
+ #cards .tendoo-feature{padding:20px 16px}
+ #cards .service-pair .tendoo-feature{grid-template-rows:auto;row-gap:12px}
+ #cards .tendoo-feature :is(h3,p,.tendoo-benefits){height:auto;min-height:0!important;max-height:none}
+ #cards .service-pair .tendoo-feature>h3{font-size:24px;line-height:1.4}
+ #cards .tendoo-feature .num{font-size:14px;line-height:1.6;letter-spacing:.075em}
+ #cards .service-pair .tendoo-feature .tendoo-actions{grid-template-columns:minmax(0,1fr);gap:10px}
+ .discover-options .discover-option{gap:12px;padding:16px}
+ .discover-options .discover-option strong{font-size:18px;line-height:1.5}
+ .discover-options .discover-wordmark{flex:0 0 72px;width:72px;transform:scale(.8);transform-origin:center}
+ #register{padding:20px 14px}
+ #register .signup{padding:0}
+ #register .form{padding:24px 16px;min-width:0}
+ #register .form .pair{grid-template-columns:minmax(0,1fr);gap:14px}
+ #register .register-connect-card{grid-template-columns:minmax(0,1fr);padding:20px 16px;gap:20px;align-items:start}
+ #register .connect-info h3{font-size:24px;white-space:normal}
+ #register .connect-phone{font-size:20px;white-space:normal}
+ #register .connect-info p{font-size:14px;line-height:1.65}
+ #register .connect-badge{font-size:13px;white-space:normal}
+ #register .connect-qr{justify-self:center;max-width:240px}
+ #register .connect-qr .register-qr{width:140px;height:140px}
+ #register .connect-qr p{font-size:14px;line-height:1.5}
+ #register .register-consent{align-items:start}
+ .thanks-card{padding:24px 16px}
+ .thanks-message p,.thanks-slogan{font-size:16px;line-height:1.75}
+ .footer-contact{padding-inline:20px;padding-bottom:30px}
+ #floatingCall{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:calc(100vw - 20px);gap:8px;padding:6px 14px 6px 6px}
+ #floatingCall .floating-call-icon{width:42px;height:42px}
+ #floatingCall .floating-call-copy>span{font-size:11px}
+ #floatingCall strong,#floatingCall .phone-red{font-size:18px;letter-spacing:normal}
+ #solutionConsult{width:calc(100% - 20px);max-width:calc(100% - 20px);padding:22px 16px}
+ #solutionConsult .sc-layout{grid-template-columns:minmax(0,1fr)}
+ #solutionConsult h2{font-size:24px}
+ #solutionConsult .sc-detail strong{font-size:25px;overflow-wrap:anywhere}
+}
+@media(max-width:600px){
+ .discover-options .discover-wordmark{flex-basis:104px;width:104px;transform:scale(.7);margin-inline:-16px}
+ .form :is(input,select,textarea),#scForm input:not([type=checkbox]){font-size:16px}
+}
+@media(max-width:600px){
+ dialog #floatingCall{position:relative;inset:auto;flex:0 0 auto;align-self:center;width:fit-content;max-width:100%;margin:24px auto 12px;box-shadow:none;z-index:auto}
+ #solutionConsult .sc-close{display:grid;place-items:center;width:36px;height:36px;right:12px;top:12px;border-radius:0;background:#ee0033;color:#fff;padding:0;line-height:1}
+}
+/* Align the thank-you card with the full-width red consultation section. */
+#thanks{width:100%;max-width:none;margin-inline:0}
+#thanks .thanks-card{width:100%;max-width:none;margin-inline:0;box-sizing:border-box}
+/* Equal artwork dimensions within each service pair, with all artwork visible. */
+#cards .service-pair .tendoo-feature>.solution-image,
+#cards .service-pair .tendoo-feature>.ftth-ad{
+ display:block;width:100%!important;max-width:none!important;height:auto!important;
+ aspect-ratio:3/2!important;box-sizing:border-box;align-self:start;margin:0!important;
+ border-radius:10px;overflow:hidden;
+}
+#cards .service-pair .tendoo-feature>.solution-image{object-fit:fill!important}
+#cards .service-pair .tendoo-feature>.ftth-ad{display:flex;flex-direction:column}
+#cards .service-pair .ftth-photo{flex:1;min-height:0;aspect-ratio:auto}
+#cards .service-pair .ftth-photo img{width:100%;height:100%;object-fit:fill}
+
+#register .register-contact-photo{display:block;max-width:100%;margin:16px 0 0;padding:0;border:1px solid #ffffff99;border-radius:13px;overflow:hidden;box-sizing:border-box;background:#ee0033;aspect-ratio:2/1}
+#register .register-contact-photo img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 20%}
+/* Match the reference: equal columns, matching card/photo edges, taller portrait. */
+#register .signup{width:100%;max-width:1200px;margin-inline:auto;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:20px}
+#register .register-contact{display:flex;flex-direction:column;min-width:0}
+#register .register-connect-card{width:100%;max-width:none;min-height:210px;flex:none;grid-template-columns:minmax(0,1fr) 130px;align-items:center;gap:20px;padding:20px;margin-top:16px}
+#register .register-contact-photo{position:relative;width:100%;height:auto;aspect-ratio:3/2;min-height:280px;flex:1 0 280px;margin-top:14px;border-radius:13px}
+#register .register-contact-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+#register .connect-qr .register-qr{width:130px;height:130px}
+@media(max-width:900px){
+ #register .signup{grid-template-columns:minmax(0,1fr)}
+ #register .register-contact-photo{flex:none;min-height:0;aspect-ratio:3/2}
+}
+@media(max-width:600px){
+ #register .signup{gap:20px}
+ #register .register-connect-card{grid-template-columns:minmax(0,1fr) 110px;min-height:210px;gap:14px;padding:18px 16px}
+ #register .connect-info h3{font-size:22px;margin:16px 0 10px}
+ #register .connect-phone{font-size:17px}
+ #register .connect-info p{font-size:13px;line-height:1.55}
+ #register .connect-badge{font-size:11px}
+ #register .connect-qr{width:110px}
+ #register .connect-qr .register-qr{width:110px;height:110px;padding:7px}
+ #register .connect-qr p{font-size:12px;line-height:1.45}
+}
+@media(max-width:360px){
+ #register .register-connect-card{grid-template-columns:minmax(0,1fr)}
+ #register .connect-qr{width:130px}
+ #register .connect-qr .register-qr{width:130px;height:130px}
+}
+
+/* Stretch the portrait to the consultation form's lower edge. */
+#register .signup{align-items:stretch}
+#register .register-contact{align-self:stretch}
+#register .register-contact-photo{flex:1 0 280px;min-height:280px;aspect-ratio:auto;width:100%;height:auto;max-width:100%;margin:14px 0 0}
+@media(max-width:900px){
+ #register .register-contact-photo{flex:none;min-height:0;height:auto;aspect-ratio:3/2}
+}
+#register .register-contact-photo img{object-position:50% 20%}
+
+/* Divide the remaining left column equally, preserving the form bottom alignment. */
+#register .register-contact-frames{display:grid;grid-template-rows:repeat(2,minmax(210px,1fr));gap:14px;flex:1;margin-top:16px;min-width:0}
+#register .register-contact-frames .register-connect-card,
+#register .register-contact-frames .register-contact-photo{width:100%;height:auto;min-height:210px;margin:0;aspect-ratio:auto;box-sizing:border-box}
+@media(max-width:900px){
+ #register .register-contact-frames{flex:none}
+}
+
+/* Responsive finishing: retain desktop alignment and give small screens room to read. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.form fieldset,.form .pair>*,.discover-option>*{min-width:0}
+.form :is(input,select,textarea){max-width:100%;box-sizing:border-box}
+.form input[type=checkbox]{flex-shrink:0}
+.btn,button,a,input,textarea{touch-action:manipulation}
+:focus-visible{outline:3px solid #314c74;outline-offset:3px}
+@media(max-width:900px){
+ #register .register-contact-frames{grid-template-rows:repeat(2,minmax(260px,1fr))}
+ .discover-layout{grid-template-columns:minmax(0,1fr)}
+ .discover-options{min-width:0}
+}
+@media(max-width:760px){
+ #cards .service-pair>.tendoo-feature{grid-row:auto;grid-template-rows:auto!important}
+ #cards .service-pair .tendoo-feature>:is(h3,p){grid-row:auto}
+ .head h2,.discover-heading h2,#register h2{font-size:clamp(24px,5.5vw,32px);line-height:1.35}
+ dialog{box-sizing:border-box}
+ dialog :is(input,select,textarea){font-size:16px!important;max-width:100%;box-sizing:border-box}
+}
+@media(max-width:480px){
+ .nav{column-gap:10px}
+ .nav .logo{max-width:140px}
+ #register-nav{max-width:120px;font-size:14px}
+ .hero .actions>.btn{width:100%;text-align:center;justify-content:center}
+ #register .register-contact-frames .register-connect-card{grid-template-columns:minmax(0,1fr);padding:20px;gap:18px;text-align:left}
+ #register .connect-info p,#register .connect-qr p{font-size:14px;line-height:1.6}
+ #register .connect-badge{font-size:12px}
+ #register .connect-info h3{font-size:24px}
+ #register .connect-phone{font-size:20px}
+ #register .connect-qr{width:150px;max-width:100%;justify-self:center}
+ #register .connect-qr .register-qr{width:140px;height:140px}
+ #register .form{border-radius:18px}
+ .thanks-card h2{font-size:23px;line-height:1.45}
+ .footer-contact h2{font-size:26px}
+ #solutionConsult .sc-contact a{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ .solution-ticker{animation:none!important;white-space:normal!important;width:auto!important;display:block!important}
+ .solution-ticker-copy{white-space:normal!important;display:block!important}
+ .solution-ticker-copy[aria-hidden=true]{display:none!important}
+}
+
+/* Raise the portrait within its existing frame to reveal the shirt logo. */
+#register .register-contact-photo img{object-position:50% 34%}
+
+/* Place the TAMMI return action above the QR without covering its image or text. */
+#register .connect-qr{position:relative;padding-top:44px}
+#tammi-return{position:absolute;top:0;right:0;display:grid;place-items:center;width:36px;height:36px;min-height:36px;padding:0;border:0;border-radius:0;background:#fff;color:#ee0033;font:700 28px/1 'FS PF BeauSans Pro',Arial,sans-serif;cursor:pointer}
+#tammi-return[hidden]{display:none}
+
+/* Keep all three navigation actions on one mobile row. */
+@media(max-width:800px){
+ .nav{grid-template-columns:auto auto auto;gap:6px 8px;justify-content:space-between}
+ .nav .logo{grid-column:1/-1;grid-row:1}
+ .nav .links{display:contents}
+ .nav .links a{display:flex;align-items:center;justify-content:center;grid-row:2;min-height:44px;font-size:clamp(12px,3.5vw,15px);white-space:nowrap}
+ .nav .links a:first-child{grid-column:1}
+ .nav .links a:last-child{grid-column:2}
+ #register-nav{display:flex;align-items:center;justify-content:center;grid-column:3;grid-row:2;min-height:44px;max-width:none;white-space:nowrap;font-size:clamp(12px,3.5vw,15px);text-align:center;padding-inline:0}
+ .hero h1 .hero-title-first{display:inline-block;font-size:clamp(16px,5vw,34px);white-space:nowrap;letter-spacing:normal;line-height:1.4}
+}
+
+/* Anchor the return control to the outer contact card's top-right corner. */
+#register .register-connect-card{position:relative}
+#register .connect-qr{padding-top:0}
+#register #tammi-return{top:10px;right:10px;z-index:2}
+#register .register-connect-card:has(>#tammi-return:not([hidden])){padding-top:56px}
