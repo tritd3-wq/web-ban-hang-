@@ -293,7 +293,7 @@ export default {
       "videoDescription": "Video giới thiệu Internet doanh nghiệp Viettel",
       "youtube": "",
       "videoUrl": "videos/ftth-doanh-nghiep.mp4",
-      "priceNote": "Ghi chú: Giá cước đã bao gồm VAT",
+      "priceNote": "Ghi chú:\n- Phí hòa mạng 300.000đ\n- Đóng cước trước 12 tháng được tặng thêm 1 tháng sử dụng",
       "priceSource": ""
     }
   ],

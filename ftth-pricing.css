@@ -35,4 +35,4 @@
 #ftthPricing tbody tr:nth-child(even) { background: #fff5f7; }
 #ftthPricing .ftth-plan-price { color: #c8002b; font-weight: 700; white-space: nowrap; }
 #ftthPricing td button { border: 0; border-radius: 8px; background: #ee0033; color: white; padding: 8px 12px; min-height: 44px; white-space: nowrap; }
-#ftthPricing .ftth-vat-note { color: #c8002b; font-size: 18px; font-weight: 700; }
+#ftthPricing .ftth-vat-note { color: #c8002b; font-size: 18px; font-weight: 700; white-space: pre-line; }
