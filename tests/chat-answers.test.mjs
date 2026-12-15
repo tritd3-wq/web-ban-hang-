@@ -4,8 +4,9 @@ import { answerFor, questions } from '../chat-answers.js';
 import defaults from '../site-defaults.js';
 
 test('Mỗi câu gợi ý có câu trả lời riêng, kể cả khi khách bỏ dấu câu', () => {
-  const answers = questions.map(([, , question]) => {
+  const answers = questions.map(([, , question, previous]) => {
     const result = answerFor(question, defaults);
+    assert.deepEqual(answerFor(previous, defaults), result);
     assert.deepEqual(answerFor(question.toUpperCase().replace('?', ''), defaults), result);
     return result.text;
   });

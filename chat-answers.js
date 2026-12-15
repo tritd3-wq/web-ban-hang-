@@ -1,16 +1,16 @@
 import { cash, normalize } from './ui.js';
 
 export const questions = [
-  ['prices', '💰', 'Tôi muốn xem bảng giá dịch vụ'],
-  ['shop', '🏪', 'Tôi là hộ kinh doanh, nên dùng dịch vụ nào?'],
-  ['viettel-ca', '✍️', 'Đăng ký chữ ký số giá bao nhiêu?'],
-  ['sinvoice', '🧾', 'Tôi muốn đăng ký hóa đơn điện tử'],
-  ['contact', '📞', 'Tôi muốn gặp chuyên viên tư vấn'],
-  ['tendoo', '🛒', 'Phần mềm bán hàng Tendoo có tính năng gì?'],
-  ['vcontract', '📑', 'Hợp đồng điện tử sử dụng như thế nào?'],
-  ['vbhxh', '👥', 'Chi phí kê khai BHXH là bao nhiêu?'],
-  ['ftth', '🌐', 'Tôi muốn lắp Internet doanh nghiệp'],
-  ['offers', '🎁', 'Hiện có chương trình khuyến mãi nào?']
+  ['prices', '💰', 'Cho tôi xem bảng giá các dịch vụ nhé!', 'Tôi muốn xem bảng giá dịch vụ'],
+  ['shop', '🏪', 'Hộ kinh doanh như tôi nên bắt đầu từ đâu?', 'Tôi là hộ kinh doanh, nên dùng dịch vụ nào?'],
+  ['viettel-ca', '✍️', 'Chữ ký số cấp mới và gia hạn giá bao nhiêu?', 'Đăng ký chữ ký số giá bao nhiêu?'],
+  ['sinvoice', '🧾', 'Đăng ký hóa đơn điện tử thế nào?', 'Tôi muốn đăng ký hóa đơn điện tử'],
+  ['contact', '📞', 'Tôi muốn trao đổi trực tiếp với anh Trí', 'Tôi muốn gặp chuyên viên tư vấn'],
+  ['tendoo', '🛒', 'Tendoo giúp tôi quản lý cửa hàng thế nào?', 'Phần mềm bán hàng Tendoo có tính năng gì?'],
+  ['vcontract', '📑', 'Tôi có thể ký hợp đồng từ xa không?', 'Hợp đồng điện tử sử dụng như thế nào?'],
+  ['vbhxh', '👥', 'Gói kê khai BHXH cho nhân viên giá bao nhiêu?', 'Chi phí kê khai BHXH là bao nhiêu?'],
+  ['ftth', '🌐', 'Lắp Internet cho công ty cần thông tin gì?', 'Tôi muốn lắp Internet doanh nghiệp'],
+  ['offers', '🎁', 'Viettel đang có ưu đãi gì?', 'Hiện có chương trình khuyến mãi nào?']
 ];
 
 const names = {
@@ -18,7 +18,7 @@ const names = {
   sinvoice: 'S-Invoice', vbhxh: 'vBHXH', ftth: 'Internet'
 };
 const clean = value => normalize(value).replace(/[^a-z0-9]+/g, ' ').trim();
-const intents = new Map(questions.map(([key, , question]) => [clean(question), key]));
+const intents = new Map(questions.flatMap(([key, , ...phrases]) => phrases.map(text => [clean(text), key])));
 
 export function answerFor(question, content) {
   const key = intents.get(clean(question));
@@ -27,7 +27,7 @@ export function answerFor(question, content) {
 
   const { contact, services, plans } = content;
   const available = id => services.some(s => s.id === id);
-  const contactInfo = 'Anh/chị có thể bấm “Gọi tư vấn” để liên hệ ' + contact.person + ' qua số ' + contact.hotline + ' hoặc đăng ký để được gọi lại.';
+  const contactInfo = `Anh/chị bấm “Gọi tư vấn” để gặp ${contact.person} qua số ${contact.hotline} nhé. Nếu muốn được gọi lại, anh/chị chọn “Đăng ký tư vấn” bên dưới.`;
   const prices = (...ids) => ids.filter(id => available(id) && plans.some(p => p.service === id))
     .map(id => [id, names[id]]);
   if (names[key] && !available(key)) return { text: 'Hiện trang chưa hiển thị dịch vụ này. ' + contactInfo, register: true };
@@ -42,42 +42,57 @@ export function answerFor(question, content) {
   switch (key) {
     case 'prices': {
       const list = prices(...Object.keys(names));
-      return { text: list.length ? 'Anh/chị chọn dịch vụ bên dưới để xem từng gói, giá và điều kiện áp dụng nhé.' : contactInfo, prices: list };
+      return { text: list.length ? 'Dạ, anh/chị chọn dịch vụ bên dưới để xem giá từng gói nhé. Trong bảng giá, anh/chị có thể so sánh chi phí và thời hạn sử dụng.' : contactInfo, prices: list, register: !list.length };
     }
-    case 'shop':
+    case 'shop': {
+      const suggestions = [
+        ['tendoo', 'Tendoo giúp quản lý bán hàng, theo dõi doanh thu và hàng tồn kho.'],
+        ['sinvoice', 'S-Invoice giúp lập và gửi hóa đơn điện tử cho khách.'],
+        ['viettel-ca', 'Viettel-CA dùng để ký số hồ sơ thuế và tài liệu điện tử.']
+      ].filter(([id]) => available(id));
       return {
-        text: 'Nếu cần quản lý bán hàng và tồn kho, anh/chị có thể bắt đầu với Tendoo. Nếu cần xuất hóa đơn, hãy xem thêm S-Invoice. Viettel-CA phù hợp khi cần ký số hồ sơ thuế. Anh/chị chỉ cần chọn dịch vụ phù hợp với công việc của mình.',
-        prices: prices('tendoo', 'sinvoice', 'viettel-ca')
+        text: ['Anh/chị cứ bắt đầu từ việc cửa hàng cần làm nhất nhé.', ...suggestions.map(([, line]) => '• ' + line),
+          'Nếu chưa rõ nên chọn gói nào, anh/chị có thể đăng ký để anh Trí tư vấn thêm.'].join('\n'),
+        prices: prices(...suggestions.map(([id]) => id)), register: true
       };
-    case 'viettel-ca':
-      return reply(['Giá Viettel-CA cho tổ chức dùng USB Token phụ thuộc thời hạn và hình thức đăng ký.',
-        example('new') && 'Cấp mới: ' + example('new'),
-        example('renew') && 'Gia hạn: ' + example('renew'),
-        service.priceNote].filter(Boolean).join('\n'));
-    case 'sinvoice':
-      return reply(['S-Invoice giúp anh/chị lập, gửi và tra cứu hóa đơn điện tử. Hãy ước tính số hóa đơn cần xuất để chọn gói.',
-        example('single') && 'Ví dụ: ' + example('single'),
-        'Bấm “Đăng ký tư vấn”, điền thông tin và gửi yêu cầu để được hướng dẫn đăng ký.'].filter(Boolean).join('\n'));
+    }
+    case 'viettel-ca': {
+      const fresh = example('new');
+      const renewal = example('renew');
+      return reply(['Với chữ ký số Viettel-CA dùng USB Token cho tổ chức, anh/chị có thể tham khảo các gói sau.',
+        fresh && '• Cấp mới — ' + fresh, renewal && '• Gia hạn — ' + renewal,
+        'Anh/chị nhớ so sánh các gói cùng thời hạn nhé.', service.priceNote].filter(Boolean).join('\n'));
+    }
+    case 'sinvoice': {
+      const invoice = example('single');
+      return reply(['Anh/chị chọn “Đăng ký tư vấn” bên dưới. Em sẽ mở biểu mẫu và chọn sẵn dịch vụ hóa đơn điện tử S-Invoice.',
+        'Anh/chị điền thông tin liên hệ, ghi số hóa đơn dự kiến xuất mỗi tháng rồi gửi yêu cầu nhé.',
+        invoice && 'Gói tham khảo — ' + invoice].filter(Boolean).join('\n'));
+    }
     case 'contact':
-      return { text: contactInfo + ' Anh/chị cũng có thể quét mã QR TAMMI trong phần liên hệ trên trang.', register: true };
+      return { text: contactInfo + ' Nếu tiện nhắn tin hơn, anh/chị có thể quét mã QR TAMMI ở phần liên hệ.', register: true };
     case 'tendoo':
-      return reply(['Tendoo giúp anh/chị quản lý cửa hàng. Các tính năng gồm', ...service.benefits.split('\n').filter(Boolean).map(line => '• ' + line)].join('\n'));
+      return reply(['Với Tendoo, anh/chị có thể xem hôm nay bán được bao nhiêu và còn hàng gì trong kho ngay trên phần mềm.',
+        ...service.benefits.split('\n').filter(Boolean).map(line => '• ' + line)].join('\n'));
     case 'vcontract':
-      return reply('Với vContract, anh/chị soạn hợp đồng, gửi cho đối tác xem và ký trực tuyến. Sau khi ký, hai bên có thể tra cứu hợp đồng mà không cần gặp mặt. Khi chọn gói, anh/chị nên xem số hợp đồng và phí khởi tạo.');
-    case 'vbhxh':
-      return reply(['Chi phí vBHXH tùy số lao động, thời hạn và việc cấp mới hay gia hạn.',
-        example('new') && 'Ví dụ cấp mới: ' + example('new'),
-        'Anh/chị chọn gói có hạn mức phù hợp với số nhân viên cần kê khai.'].filter(Boolean).join('\n'));
+      return reply('Dạ được ạ! Anh/chị tạo hợp đồng trên vContract, gửi cho đối tác kiểm tra rồi hai bên ký trực tuyến. Sau khi ký, anh/chị có thể tìm lại hợp đồng trên hệ thống. Khi xem bảng giá, anh/chị nhớ kiểm tra cả phí khởi tạo nhé.');
+    case 'vbhxh': {
+      const insurance = example('new');
+      return reply(['Giá vBHXH phụ thuộc vào số lao động, thời hạn và việc cấp mới hay gia hạn.',
+        insurance && 'Ví dụ khi đăng ký mới — ' + insurance,
+        'Anh/chị xem bảng giá và chọn gói đủ cho số nhân viên cần kê khai nhé.'].filter(Boolean).join('\n'));
+    }
     case 'ftth':
-      return reply(['Để lắp Internet doanh nghiệp, anh/chị bấm “Đăng ký tư vấn” và ghi khu vực lắp đặt, số thiết bị cùng nhu cầu sử dụng. Chuyên viên sẽ tư vấn tốc độ và kiểm tra khả năng lắp đặt.', service.priceNote].filter(Boolean).join('\n'));
+      return reply(['Để tư vấn gói Internet phù hợp, anh Trí cần biết khu vực lắp đặt, số thiết bị dùng cùng lúc và nhu cầu chính, chẳng hạn bán hàng hoặc họp video.',
+        'Anh/chị chọn “Đăng ký tư vấn” và ghi các thông tin này vào phần nhu cầu nhé.', service.priceNote].filter(Boolean).join('\n'));
     case 'offers': {
       const note = services.find(s => s.id === 'ftth')?.priceNote;
-      const bonus = plans.find(p => p.service === 'tendoo' && /tặng/i.test(p.name));
-      return { text: [note && 'Internet doanh nghiệp\n' + note, bonus && 'Tendoo: ' + bonus.name + ' · ' + cash(bonus.price),
-        'Anh/chị bấm “Gọi tư vấn” để xác nhận ưu đãi áp dụng tại thời điểm đăng ký.'].filter(Boolean).join('\n'),
+      const bonus = available('tendoo') && plans.find(p => p.service === 'tendoo' && /tặng/i.test(p.name));
+      const offers = [note && 'Internet doanh nghiệp\n' + note, bonus && 'Tendoo — ' + bonus.name + ' · ' + cash(bonus.price)].filter(Boolean);
+      return { text: [...offers, 'Ưu đãi có thể thay đổi theo thời điểm. Anh/chị bấm “Gọi tư vấn” để anh Trí kiểm tra ưu đãi cho gói mình quan tâm nhé.'].join('\n\n'),
         prices: prices('ftth', 'tendoo') };
     }
     default:
-      return { text: 'Em chưa có câu trả lời phù hợp. Anh/chị có thể chọn một câu hỏi gợi ý ở trên. ' + contactInfo, register: true };
+      return { text: 'Em chưa có câu trả lời phù hợp. Anh/chị thử chọn một câu gợi ý ở trên hoặc trao đổi trực tiếp với anh Trí nhé.', register: true };
   }
 }

@@ -58,7 +58,7 @@ try {
     await page.keyboard.press('Escape');
     await page.clock.fastForward(60000);
     assert(await greeting.isVisible());
-    assert.equal(await greeting.textContent(), '[LỜI CHÀO CỦA TÔI]');
+    assert.equal(await greeting.textContent(), 'Chào anh/chị! Hôm nay anh/chị muốn xem giá, chọn dịch vụ hay gặp anh Trí ạ?');
     assert.equal(await page.evaluate(() => window.tones), 1);
     await page.clock.fastForward(8100);
     assert(!await greeting.isVisible());
@@ -67,7 +67,7 @@ try {
     await page.keyboard.press('Escape');
     await page.clock.fastForward(52000);
     assert(await greeting.isVisible());
-    assert.equal(await greeting.textContent(), '[LỜI CHÀO CỦA TÔI]');
+    assert.equal(await greeting.textContent(), 'Chào anh/chị! Hôm nay anh/chị muốn xem giá, chọn dịch vụ hay gặp anh Trí ạ?');
     assert.equal(await page.evaluate(() => window.tones), 1);
     await page.click('#chatOpen');
     assert(!await greeting.isVisible());
@@ -83,12 +83,12 @@ try {
     await page.waitForSelector('.discover-option');
     const label = page.locator('#chatOpen span:first-of-type');
     await label.waitFor({ state: 'visible' });
-    assert.equal(await label.innerText(), '[TÊN HỘP CHAT]');
+    assert.equal(await label.innerText(), 'Chat với Viettel');
     const press = selector => touch ? page.tap(selector) : page.click(selector);
     const panel = page.locator('#chatPanel');
     await press('#chatOpen');
-    assert.equal(await page.locator('#chatTitle').innerText(), '[TÊN HỘP CHAT]');
-    assert.equal(await page.locator('#chatWelcome').innerText(), '[LỜI CHÀO CỦA TÔI]');
+    assert.equal(await page.locator('#chatTitle').innerText(), 'Trợ lý Viettel Đồng Nai');
+    assert.equal(await page.locator('#chatWelcome').innerText(), 'Chào anh/chị! Hôm nay anh/chị muốn xem giá, chọn dịch vụ hay gặp anh Trí ạ?');
     await page.fill('#chatPanel textarea', 'x'.repeat(500));
     await press('#chatPanel [type=submit]');
     await page.fill('#chatPanel textarea', 'Tôi muốn tư vấn');
