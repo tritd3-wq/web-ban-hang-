@@ -331,7 +331,7 @@ dialog button[aria-label^="Đóng bảng giá"] {
 #discover > .section-return{top:0;right:0}
 #discover:has(> .section-return:not([hidden])){padding-top:46px}
 .section-return[hidden]{display:none}
-</style><style>.hero h1{text-align:center;font-size:clamp(24px,2.9vw,40px);letter-spacing:-.035em}</style><link rel="stylesheet" href="poster-brand.css"><link rel="stylesheet" href="typography-refinement.css"><link rel="stylesheet" href="responsive-refinement.css"><link rel="stylesheet" href="site.css"></head><body>
+</style><style>.hero h1{text-align:center;font-size:clamp(24px,2.9vw,40px);letter-spacing:-.035em}</style><link rel="stylesheet" href="poster-brand.css"><link rel="stylesheet" href="typography-refinement.css"><link rel="stylesheet" href="responsive-refinement.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="chat.css"></head><body>
 <nav><div class="wrap nav"><a class="logo" href="#" aria-label="Viettel Đồng Nai – Khách hàng doanh nghiệp"><img src="viettel-brand-lockup.png" alt="Viettel – Theo cách của bạn" width="426" height="148"></a><div class="links"><a data-section-nav="" href="#solutions">Giải pháp</a><a data-section-nav="" href="#discover">Trải nghiệm</a></div><a id="register-nav" href="#form">Nhận tư vấn ngay</a></div></nav>
 <main><section class="wrap hero"><div><div class="hero-brand-group"><p class="hero-brand">VIETTEL ĐỒNG NAI</p><div class="eyebrow">Tư vấn trực tiếp qua điện thoại hoặc chat, gọi video qua ứng dụng TAMMI</div></div><h1><span class="hero-title-first">Bạn chỉ cần chọn giải pháp.</span><br><em>Việc còn lại đã có Viettel.</em></h1><p class="lead">Quản lý bán hàng, chữ ký số, hợp đồng điện tử, hóa đơn điện tử, kê khai BHXH, Internet Wi-Fi: chuyên viên Viettel Đồng Nai tư vấn và hướng dẫn bạn dùng đến khi thành thạo.</p><div class="actions"><a class="btn" href="#form">Nhận tư vấn ngay</a><a class="btn secondary" href="#tammi-contact">Chat với chuyên viên qua TAMMI <img src="discover-tammi.png" width="20" height="20" alt=""></a></div><div class="mini"><div><b>6 giải pháp</b>Từ quản lý bán hàng đến Internet Wi-Fi</div><div><b>1 chuyên viên</b>Đi cùng bạn từ lúc chọn đến lúc dùng</div><div><b>Gọi video</b>Tư vấn trực tiếp, không cần đến cửa hàng</div></div></div><div class="portrait"><img src="truong-dinh-tri-van-phong.png" alt="Trương Đình Trí tại văn phòng Viettel"><div class="name"><span class="portrait-person-name">Trương Đình Trí</span><span class="portrait-role" style="display:block;font-size:14px;line-height:1.4;margin:4px 0">Chuyên viên tư vấn giải pháp số</span><strong style="font-size:16px;text-transform:none;color:#000!important">Viettel Đồng Nai</strong><a href="tel:0966496496" aria-label="Gọi 0966 496 496"><svg class="hero-phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.79a2 2 0 0 1-.45 2.11L8.08 9.89a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.89.33 1.83.56 2.79.69A2 2 0 0 1 22 16.92z"></path></svg><span>0966 496 496</span></a></div></div></section>
 <div class="solution-banner" role="region" aria-label="Thông tin và dịch vụ Viettel Đồng Nai"><div class="solution-ticker"><span class="solution-ticker-copy">VIETTEL ĐỒNG NAI. Địa chỉ: 2047 Nguyễn Ái Quốc, Khu phố Trung Dũng, Phường Trấn Biên, Thành phố Đồng Nai. Điện thoại: 0966 496 496. Viettel Đồng Nai chuyên cung cấp các sản phẩm, dịch vụ: phần mềm quản lý bán hàng Tendoo, chữ ký số Viettel-CA, hợp đồng điện tử, hóa đơn điện tử, phần mềm kê khai bảo hiểm xã hội, internet tốc độ cao, truyền hình TV360, Home Camera, SIM data 5G, SIM số đẹp Viettel, thiết bị giám sát hành trình ô tô, hướng dẫn cài đặt và sử dụng ứng dụng TAMMI của Viettel.</span></div></div>
@@ -361,4 +361,24 @@ dialog button[aria-label^="Đóng bảng giá"] {
 
 
 
+<button id="chatOpen" popovertarget="chatPanel" aria-label="Mở chat tư vấn">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 18a9 9 0 1 1 5 2.5L3 22z"/><path d="M7 10h10M7 14h7"/>
+  </svg>
+  <span>Chat tư vấn</span>
+</button>
+<section id="chatPanel" popover role="dialog" aria-labelledby="chatTitle">
+  <div class="chat-head">
+    <div><strong id="chatTitle">Tư vấn Viettel Đồng Nai</strong><small>Trả lời mẫu</small></div>
+    <button type="button" popovertarget="chatPanel" popovertargetaction="hide" aria-label="Đóng chat">×</button>
+  </div>
+  <div class="chat-log" role="log" aria-label="Nội dung trò chuyện">
+    <p>Chào anh/chị! Anh/chị muốn tìm hiểu dịch vụ nào của Viettel ạ?</p>
+  </div>
+  <form>
+    <input type="text" aria-label="Câu hỏi" placeholder="Nhập câu hỏi…" maxlength="500" required autofocus>
+    <button type="submit">Gửi</button>
+  </form>
+</section>
+<script type="module" src="chat.js"></script>
 <script defer="" src="solution-ticker.js"></script><script type="module" src="site.js"></script></body></html>

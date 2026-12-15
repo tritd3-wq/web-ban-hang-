@@ -1,0 +1,84 @@
+#chatOpen, #chatPanel {
+  position: fixed;
+  inset: auto auto calc(22px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  border: 0;
+  margin: 0;
+  box-shadow: 0 6px 26px #20122630;
+  font: 16px/1.45 'FS PF BeauSans Pro', Arial, sans-serif;
+}
+#chatOpen, #chatPanel button {
+  background: #d9002f;
+  color: white;
+  cursor: pointer;
+  border: none;
+  font-weight: 700;
+}
+#chatOpen {
+  z-index: 2147483646;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: 40px;
+  padding: 15px 20px;
+}
+#chatOpen:hover, #chatPanel button:hover { background: #b60028; }
+#chatPanel {
+  padding: 0;
+  width: min(360px, 100vw - 32px);
+  height: min(410px, 100dvh - 42px - env(safe-area-inset-bottom));
+  border-radius: 20px;
+  color: #242634;
+  background: #fff;
+  text-align: left;
+}
+#chatPanel:popover-open { display: flex; flex-direction: column; }
+#chatPanel .chat-head, #chatPanel form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+}
+#chatPanel .chat-head {
+  justify-content: space-between;
+  background: #d9002f;
+  color: white;
+}
+#chatPanel small { display: block; }
+#chatPanel button { border-radius: 12px; height: 44px; padding: 0 15px; font-size: 16px; }
+#chatPanel .chat-head button { font-size: 28px; background: #ffffff20; }
+#chatPanel .chat-log {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  background: #f6f7fa;
+}
+#chatPanel p {
+  margin: 0 0 12px;
+  width: fit-content;
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: white;
+  overflow-wrap: anywhere;
+  font: inherit;
+  color: inherit;
+}
+#chatPanel .chat-question {
+  margin-left: auto;
+  border-radius: 16px 16px 4px;
+  background: #ffe4ea;
+}
+#chatPanel input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #cbd0d9;
+  border-radius: 12px;
+  font: inherit;
+}
+@media (max-width: 600px) {
+  #chatOpen, #chatPanel { left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); }
+  #chatOpen { padding: 14px; }
+  #chatOpen span { display: none; }
+}
