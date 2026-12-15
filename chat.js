@@ -1,3 +1,11 @@
+import { questions, answerFor } from './chat-answers.js';
+import { visitSection } from './navigation.js';
+
+let content;
+export function setChatContent(data) {
+  content = data;
+}
+
 const panel = document.getElementById('chatPanel');
 const log = panel.querySelector('.chat-log');
 const input = panel.querySelector('textarea');
@@ -7,6 +15,7 @@ function appendMessage(text, sender) {
   message.className = sender;
   message.textContent = text;
   log.append(message);
+  return message;
 }
 
 panel.querySelector('form').addEventListener('submit', event => {
@@ -15,11 +24,31 @@ panel.querySelector('form').addEventListener('submit', event => {
   if (!question) return;
 
   appendMessage(question, 'chat-question');
-  appendMessage('Cảm ơn anh/chị! Đây là câu trả lời mẫu. Để được tư vấn trực tiếp, anh/chị có thể bấm “Gọi tư vấn” hoặc điền mẫu đăng ký trên trang.', 'chat-answer');
+  const { text, prices = [], register } = answerFor(question, content);
+  const reply = appendMessage(text, 'chat-answer');
+  function action(label, open) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.onclick = () => {
+      panel.hidePopover();
+      open();
+    };
+    reply.append(button);
+  }
+  for (const [id, name] of prices) {
+    const price = document.querySelector('#cards #' + id + ' .tendoo-actions button');
+    if (price) action('Bảng giá ' + name, () => price.click());
+  }
+  if (register) action('Đăng ký tư vấn', () => {
+    const choice = Array.from(document.querySelectorAll('#choices input')).find(item => item.value === register);
+    if (choice) choice.checked = true;
+    visitSection('form', launcher);
+  });
   input.value = '';
   input.style.height = '';
   input.focus();
-  log.scrollTop = log.scrollHeight;
+  log.scrollTop += reply.getBoundingClientRect().top - log.getBoundingClientRect().top - 8;
 });
 
 // Keep the launcher above the call button and clear of in-page contact controls.
@@ -61,19 +90,6 @@ document.addEventListener('close', schedulePosition, true);
 new ResizeObserver(schedulePosition).observe(document.body);
 positionLauncher();
 
-const questions = [
-  ['💰', 'Tôi muốn xem bảng giá dịch vụ'],
-  ['🏪', 'Tôi là hộ kinh doanh, nên dùng dịch vụ nào?'],
-  ['✍️', 'Đăng ký chữ ký số giá bao nhiêu?'],
-  ['🧾', 'Tôi muốn đăng ký hóa đơn điện tử'],
-  ['📞', 'Tôi muốn gặp chuyên viên tư vấn'],
-  ['🛒', 'Phần mềm bán hàng Tendoo có tính năng gì?'],
-  ['📑', 'Hợp đồng điện tử sử dụng như thế nào?'],
-  ['👥', 'Chi phí kê khai BHXH là bao nhiêu?'],
-  ['🌐', 'Tôi muốn lắp Internet doanh nghiệp'],
-  ['🎁', 'Hiện có chương trình khuyến mãi nào?']
-];
-
 function resizeInput() {
   input.style.height = 'auto';
   input.style.height = (input.scrollHeight + 2) + 'px';
@@ -88,7 +104,7 @@ input.addEventListener('keydown', event => {
 
 const choices = document.getElementById('chatChoices');
 const more = document.getElementById('chatMore');
-questions.forEach(([icon, question], index) => {
+questions.forEach(([, icon, question], index) => {
   const button = document.createElement('button');
   button.type = 'button';
   button.textContent = icon + ' ' + question;

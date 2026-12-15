@@ -1,3 +1,4 @@
+import { setChatContent } from './chat.js';
 import defaults from './site-defaults.js';
 import { posterLayouts } from './poster-layouts.js';
 import { setupNavigation, visitSection } from './navigation.js';
@@ -375,3 +376,4 @@ const consult = setupConsult(content);
 renderServices(content, consult);
 renderDiscovery(videos, content.services);
 setupNavigation();
+setChatContent(content === defaults ? null : content);

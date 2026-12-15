@@ -131,3 +131,14 @@ body:has(#chatPanel:popover-open) #chatOpen { opacity: 0; pointer-events: none; 
 #chatOpen #chatGreeting { white-space: normal; font-weight: 500; }
 #chatGreeting:empty { display: none; }
 #chatPanel #chatChoices button[hidden] { display: none; }
+#chatPanel .chat-answer { white-space: pre-line; }
+#chatPanel .chat-answer button {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+  font-size: 15px;
+}

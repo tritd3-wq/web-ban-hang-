@@ -36,6 +36,22 @@ try {
     await field.fill('Tôi muốn hỏi thêm về giá');
     await page.click('#chatPanel [type=submit]');
     assert.equal(await page.locator('.chat-question').innerText(), 'Tôi muốn hỏi thêm về giá');
+    const expected = ['Bảng giá Tendoo', 'quản lý bán hàng', 'USB Token', 'S-Invoice', 'TAMMI', 'tồn kho', 'vContract', 'vBHXH', 'Internet', 'ưu đãi'];
+    for (const [index, button] of (await buttons.all()).entries()) {
+      await button.click();
+      await page.click('#chatPanel [type=submit]');
+      const answer = page.locator('.chat-answer').last();
+      assert((await answer.innerText()).includes(expected[index]), expected[index]);
+      assert(await answer.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+    }
+    await page.locator('.chat-answer').nth(1).getByText('Bảng giá Viettel-CA').click();
+    await page.waitForSelector('#caPricing[open]');
+    await page.keyboard.press('Escape');
+    await page.click('#chatOpen');
+    await page.locator('.chat-answer').nth(4).getByText('Đăng ký tư vấn').click();
+    assert(await page.locator('#choices input[value="sinvoice"]').isChecked());
+    await page.click('#register-return');
+    await page.click('#chatOpen');
     const greeting = page.locator('#chatGreeting');
     await page.clock.fastForward(60000);
     assert(!await greeting.isVisible());
