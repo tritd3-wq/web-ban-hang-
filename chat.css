@@ -26,7 +26,7 @@
 #chatPanel {
   padding: 0;
   width: min(360px, 100% - 32px);
-  height: min(410px, 100dvh - var(--chat-bottom) - 12px);
+  height: min(560px, 100dvh - var(--chat-bottom) - 12px);
   border-radius: 20px;
   color: #242634;
   background: #fff;
@@ -71,7 +71,7 @@
   border-radius: 16px 16px 4px;
   background: #ffe4ea;
 }
-#chatPanel input {
+#chatPanel textarea {
   flex: 1;
   min-width: 0;
   min-height: 44px;
@@ -87,7 +87,7 @@
   #chatOpen { padding: 14px; }
   #chatOpen span { white-space: nowrap; }
 }
-#chatPanel input::placeholder { color: #585e69; opacity: 1; }
+#chatPanel textarea::placeholder { color: #585e69; opacity: 1; }
 #chatOpen:focus-visible, #chatPanel :focus-visible {
   outline: 3px solid #20212b;
   outline-offset: 2px;
@@ -100,3 +100,34 @@ body:has(#chatPanel:popover-open) #chatOpen { opacity: 0; pointer-events: none; 
   #chatPanel .chat-log { padding: 8px; }
   #chatPanel p { max-width: 100%; padding: 6px 10px; margin-bottom: 6px; }
 }
+
+#chatPanel textarea { resize: none; max-height: min(116px, 27dvh); }
+#chatPanel .chat-head { gap: 5px; }
+#chatPanel .chat-head div { flex: 1; }
+#chatPanel .chat-head button { width: 44px; padding: 0; }
+#chatPanel #chatSound { font-size: 19px; }
+#chatChoices { display: grid; gap: 7px; margin-top: 8px; }
+#chatPanel #chatSuggestions button {
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #ec9aad;
+  border-radius: 16px;
+  background: white;
+  color: #b30029;
+  font: 500 15px/1.4 'FS PF BeauSans Pro', Arial, sans-serif;
+  text-align: left;
+  white-space: normal;
+}
+#chatPanel #chatSuggestions #chatMore { text-align: center; background: transparent; border: 0; }
+#chatPanel #chatSuggestions button:hover { background: #ffedf1; }
+#chatOpen:has(#chatGreeting:not(:empty)) {
+  flex-wrap: wrap;
+  justify-content: center;
+  width: min(268px, 100% - 32px);
+  border-radius: 20px;
+}
+#chatOpen #chatGreeting { white-space: normal; font-weight: 500; }
+#chatGreeting:empty { display: none; }
+#chatPanel #chatChoices button[hidden] { display: none; }

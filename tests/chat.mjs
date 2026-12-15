@@ -6,6 +6,56 @@ import { testSite } from './helpers.mjs';
 const site = await testSite();
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
 try {
+  for (const width of [320, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: width === 320 ? 568 : 900 } });
+    await page.clock.install();
+    await page.addInitScript(() => {
+      window.tones = 0;
+      const start = OscillatorNode.prototype.start;
+      OscillatorNode.prototype.start = function (...args) {
+        window.tones++;
+        return start.apply(this, args);
+      };
+    });
+    page.setDefaultTimeout(4000);
+    await page.route('https://**/*', route => route.abort());
+    await page.goto(site.url);
+    await page.click('#chatOpen');
+    const buttons = page.locator('#chatChoices button:visible');
+    assert.equal(await buttons.count(), 5);
+    await page.click('#chatMore');
+    assert.equal(await buttons.count(), 10);
+    const field = page.locator('#chatPanel textarea');
+    for (const button of await buttons.all()) {
+      await button.click();
+      const expected = (await button.innerText()).split(' ').slice(1).join(' ');
+      assert.equal(await field.inputValue(), expected);
+      assert(await field.evaluate(el => el.scrollHeight <= el.clientHeight + 1));
+    }
+    assert.equal(await page.locator('.chat-question').count(), 0);
+    await field.fill('Tôi muốn hỏi thêm về giá');
+    await page.click('#chatPanel [type=submit]');
+    assert.equal(await page.locator('.chat-question').innerText(), 'Tôi muốn hỏi thêm về giá');
+    const greeting = page.locator('#chatGreeting');
+    await page.clock.fastForward(60000);
+    assert(!await greeting.isVisible());
+    await page.keyboard.press('Escape');
+    await page.clock.fastForward(60000);
+    assert(await greeting.isVisible());
+    assert.equal(await page.evaluate(() => window.tones), 1);
+    await page.clock.fastForward(8100);
+    assert(!await greeting.isVisible());
+    await page.click('#chatOpen');
+    await page.click('#chatSound');
+    await page.keyboard.press('Escape');
+    await page.clock.fastForward(52000);
+    assert(await greeting.isVisible());
+    assert.equal(await page.evaluate(() => window.tones), 1);
+    await page.click('#chatOpen');
+    assert(!await greeting.isVisible());
+    console.log(width, 'suggestions, reminders and mute OK');
+    await page.close();
+  }
   for (const [width, height] of [[320, 568], [375, 667], [390, 844], [568, 320], [844, 390], [768, 1024], [1366, 768], [1440, 900]]) {
     const touch = width < 900;
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch, isMobile: touch, reducedMotion: 'reduce' });
@@ -13,15 +63,15 @@ try {
     await page.route('https://**/*', route => route.abort());
     await page.goto(site.url);
     await page.waitForSelector('.discover-option');
-    const label = page.locator('#chatOpen span');
+    const label = page.locator('#chatOpen span:first-of-type');
     await label.waitFor({ state: 'visible' });
     assert.equal(await label.innerText(), 'Chat tư vấn');
     const press = selector => touch ? page.tap(selector) : page.click(selector);
     const panel = page.locator('#chatPanel');
     await press('#chatOpen');
-    await page.fill('#chatPanel input', 'x'.repeat(500));
+    await page.fill('#chatPanel textarea', 'x'.repeat(500));
     await press('#chatPanel [type=submit]');
-    await page.fill('#chatPanel input', 'Tôi muốn tư vấn');
+    await page.fill('#chatPanel textarea', 'Tôi muốn tư vấn');
     await page.keyboard.press('Enter');
     assert.equal(await page.locator('.chat-answer').count(), 2);
     await panel.evaluate(box => {
@@ -30,7 +80,7 @@ try {
         throw Error('Panel out of bounds');
       for (const el of [document.documentElement, box, ...box.querySelectorAll('.chat-log, p, form')])
         if (el.scrollWidth > el.clientWidth + 1) throw Error('Overflow ' + el.className);
-      for (const el of box.querySelectorAll('button,input')) {
+      for (const el of box.querySelectorAll('button:not([hidden]),textarea')) {
         const rect = el.getBoundingClientRect();
         if (rect.width < 44 || rect.height < 44) throw Error('Small target');
       }

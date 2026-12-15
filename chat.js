@@ -1,6 +1,6 @@
 const panel = document.getElementById('chatPanel');
 const log = panel.querySelector('.chat-log');
-const input = panel.querySelector('input');
+const input = panel.querySelector('textarea');
 
 function appendMessage(text, sender) {
   const message = document.createElement('p');
@@ -17,6 +17,7 @@ panel.querySelector('form').addEventListener('submit', event => {
   appendMessage(question, 'chat-question');
   appendMessage('Cảm ơn anh/chị! Đây là câu trả lời mẫu. Để được tư vấn trực tiếp, anh/chị có thể bấm “Gọi tư vấn” hoặc điền mẫu đăng ký trên trang.', 'chat-answer');
   input.value = '';
+  input.style.height = '';
   input.focus();
   log.scrollTop = log.scrollHeight;
 });
@@ -59,3 +60,97 @@ window.addEventListener('resize', schedulePosition);
 document.addEventListener('close', schedulePosition, true);
 new ResizeObserver(schedulePosition).observe(document.body);
 positionLauncher();
+
+const questions = [
+  ['💰', 'Tôi muốn xem bảng giá dịch vụ'],
+  ['🏪', 'Tôi là hộ kinh doanh, nên dùng dịch vụ nào?'],
+  ['✍️', 'Đăng ký chữ ký số giá bao nhiêu?'],
+  ['🧾', 'Tôi muốn đăng ký hóa đơn điện tử'],
+  ['📞', 'Tôi muốn gặp chuyên viên tư vấn'],
+  ['🛒', 'Phần mềm bán hàng Tendoo có tính năng gì?'],
+  ['📑', 'Hợp đồng điện tử sử dụng như thế nào?'],
+  ['👥', 'Chi phí kê khai BHXH là bao nhiêu?'],
+  ['🌐', 'Tôi muốn lắp Internet doanh nghiệp'],
+  ['🎁', 'Hiện có chương trình khuyến mãi nào?']
+];
+
+function resizeInput() {
+  input.style.height = 'auto';
+  input.style.height = (input.scrollHeight + 2) + 'px';
+}
+input.addEventListener('input', resizeInput);
+input.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+    event.preventDefault();
+    input.form.requestSubmit();
+  }
+});
+
+const choices = document.getElementById('chatChoices');
+const more = document.getElementById('chatMore');
+questions.forEach(([icon, question], index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = icon + ' ' + question;
+  button.hidden = index >= 5;
+  button.onclick = () => {
+    input.value = question;
+    resizeInput();
+    input.focus();
+  };
+  choices.append(button);
+});
+more.onclick = () => {
+  const expanded = more.getAttribute('aria-expanded') !== 'true';
+  more.setAttribute('aria-expanded', String(expanded));
+  more.textContent = expanded ? 'Thu gọn ▴' : 'Xem thêm gợi ý ▾';
+  for (const button of Array.from(choices.children).slice(5)) button.hidden = !expanded;
+};
+
+const greeting = document.getElementById('chatGreeting');
+const sound = document.getElementById('chatSound');
+let audio;
+let muted = false;
+function enableAudio() {
+  if (muted || !window.AudioContext || audio?.state === 'running') return;
+  audio ??= new AudioContext();
+  audio.resume().catch(() => {});
+}
+document.addEventListener('click', enableAudio);
+document.addEventListener('keydown', enableAudio);
+sound.onclick = () => {
+  muted = !muted;
+  sound.textContent = muted ? '🔕' : '🔔';
+  sound.title = muted ? 'Bật âm báo' : 'Tắt âm báo';
+  sound.setAttribute('aria-label', sound.title);
+};
+
+function chime() {
+  if (muted || audio?.state !== 'running') return;
+  const tone = audio.createOscillator();
+  const gain = audio.createGain();
+  const now = audio.currentTime;
+  tone.frequency.value = 660;
+  tone.frequency.setValueAtTime(880, now + 0.12);
+  gain.gain.setValueAtTime(0, now);
+  gain.gain.linearRampToValueAtTime(0.07, now + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+  tone.connect(gain).connect(audio.destination);
+  tone.start(now);
+  tone.stop(now + 0.5);
+}
+
+function clearGreeting() {
+  greeting.textContent = '';
+  schedulePosition();
+}
+panel.addEventListener('beforetoggle', clearGreeting);
+document.addEventListener('visibilitychange', clearGreeting);
+setInterval(() => {
+  if (document.hidden || panel.matches(':popover-open') || document.querySelector('dialog[open]')) return;
+  greeting.textContent = 'Chào anh/chị! Em có thể hỗ trợ gì cho mình ạ?';
+  positionLauncher();
+  if (launcher.style.visibility === 'hidden') return clearGreeting();
+  chime();
+  setTimeout(clearGreeting, 8000);
+}, 60000);
