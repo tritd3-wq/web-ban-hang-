@@ -8,8 +8,8 @@ document.body.insertAdjacentHTML('beforeend', `
     <path d="M4 18a9 9 0 1 1 5 2.5L3 22z"/><path d="M7 10h10M7 14h7"/>
   </svg>
   <span>Chat với Viettel</span>
-  <span id="chatGreeting" role="status"></span>
 </button>
+<button type="button" id="chatGreeting" popovertarget="chatPanel" aria-live="polite"></button>
 <section id="chatPanel" popover role="dialog" aria-labelledby="chatTitle">
   <div class="chat-head">
     <button type="button" id="chatSound" aria-label="Tắt âm báo" title="Tắt âm báo">
@@ -107,6 +107,7 @@ panel.querySelector('form').addEventListener('submit', event => {
 // Keep the launcher above the call button and clear of in-page contact controls.
 const launcher = document.getElementById('chatOpen');
 const call = document.getElementById('floatingCall');
+const greeting = document.getElementById('chatGreeting');
 const contacts = [
   'a[href^="tel:"]:not(#floatingCall)', 'a[href^="mailto:"]', 'a[href="#form"]',
   'a[href="#register"]', 'a[href="#tammi-contact"]', '.connect-qr', '#tammi-return',
@@ -115,7 +116,12 @@ const contacts = [
 
 function positionLauncher() {
   if (document.querySelector('dialog[open]')) return;
-  const { left, right, height } = launcher.getBoundingClientRect();
+  const button = launcher.getBoundingClientRect();
+  const bubble = greeting.getBoundingClientRect();
+  const gap = bubble.height ? bubble.height + 14 : 0;
+  const height = button.height + gap;
+  const left = gap ? Math.min(bubble.left, button.left) : button.left;
+  const right = button.right;
   const bottom = call ? call.getBoundingClientRect().top - 12
     : document.documentElement.clientHeight - parseFloat(getComputedStyle(panel).bottom);
   let top = bottom - height;
@@ -125,9 +131,16 @@ function positionLauncher() {
   for (const rect of obstacles) {
     if (rect.bottom + 6 > top) top = rect.top - height - 6;
   }
+  // When both cannot fit, keep the launcher available on its own.
+  if (top < 6 && gap) {
+    greeting.textContent = '';
+    return positionLauncher();
+  }
+  const offset = document.documentElement.clientHeight - top - height;
+  if (gap) greeting.style.bottom = (offset + button.height + 14) + 'px';
   // On very short screens the contact controls can fill the entire right edge.
   launcher.style.visibility = top < 6 ? 'hidden' : '';
-  launcher.style.bottom = (document.documentElement.clientHeight - top - height) + 'px';
+  launcher.style.bottom = offset + 'px';
 }
 
 let frame;
@@ -178,7 +191,6 @@ more.onclick = () => {
   for (const button of Array.from(choices.children).slice(5)) button.hidden = !expanded;
 };
 
-const greeting = document.getElementById('chatGreeting');
 const sound = document.getElementById('chatSound');
 let audio;
 let muted = false;
@@ -221,7 +233,7 @@ setInterval(() => {
   if (document.hidden || panel.matches(':popover-open') || document.querySelector('dialog[open]')) return;
   greeting.textContent = document.getElementById('chatWelcome').textContent;
   positionLauncher();
-  if (launcher.style.visibility === 'hidden') return clearGreeting();
+  if (!greeting.textContent) return;
   chime();
   setTimeout(clearGreeting, 8000);
 }, 60000);

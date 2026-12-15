@@ -1,4 +1,4 @@
-#chatOpen, #chatPanel {
+#chatOpen, #chatGreeting, #chatPanel {
   position: fixed;
   --chat-bottom: calc(22px + 80px + 12px + env(safe-area-inset-bottom));
   inset: auto max(22px, env(safe-area-inset-right)) var(--chat-bottom) auto;
@@ -137,7 +137,7 @@
 #chatPanel form button:enabled:hover, #chatPanel .chat-answer button:hover { background: #bf0029; }
 #chatPrivacy { text-align: center; padding: 0 12px 12px; font-size: 14px; color: #536884; }
 @media (max-width: 600px) {
-  #chatOpen, #chatPanel { right: 10px; --chat-bottom: calc(10px + 60px + 12px + env(safe-area-inset-bottom)); }
+  #chatOpen, #chatGreeting, #chatPanel { right: 10px; --chat-bottom: calc(10px + 60px + 12px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 600px), (max-height: 480px) {
   #chatOpen { padding: 14px; }
@@ -167,14 +167,42 @@ body:has(#chatPanel:popover-open) #chatOpen { opacity: 0; pointer-events: none; 
   #chatPanel form button { width: 44px; height: 44px; }
   #chatPanel textarea { min-height: 44px; padding: 9px 12px; }
 }
-#chatOpen:has(#chatGreeting:not(:empty)) {
-  flex-wrap: wrap;
-  justify-content: center;
-  width: min(268px, 100% - 32px);
+#chatGreeting {
+  z-index: 2147483646;
+  box-sizing: border-box;
+  width: min(288px, 100% - 32px);
+  padding: 14px 18px;
+  border: 1px solid #dce5ef;
   border-radius: 20px;
+  background: white;
+  color: #10233f;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+  transform-origin: bottom right;
 }
-#chatOpen #chatGreeting { white-space: normal; font-weight: 500; }
-#chatGreeting:empty { display: none; }
+#chatGreeting::after {
+  content: '';
+  position: absolute;
+  right: 35px;
+  bottom: -8px;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border-right: inherit;
+  border-bottom: inherit;
+  transform: rotate(45deg);
+}
+#chatGreeting:hover { background: #fff5f7; }
+#chatGreeting:focus-visible { outline: 3px solid #cb002c; }
+#chatGreeting:empty, body:has(dialog[open]) #chatGreeting { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  #chatGreeting:not(:empty) { animation: chatHello 220ms ease-out; }
+}
+@keyframes chatHello {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
 
 #chatPanel .chat-answer { white-space: pre-line; }
 #chatPanel .chat-answer button {

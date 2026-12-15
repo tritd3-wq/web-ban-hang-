@@ -57,7 +57,15 @@ try {
     await page.clock.fastForward(60000);
     assert(!await greeting.isVisible());
     await page.keyboard.press('Escape');
+    const launcher = page.locator('#chatOpen');
+    const original = await launcher.boundingBox();
     await page.clock.fastForward(60000);
+    const button = await launcher.boundingBox();
+    const bubble = await greeting.boundingBox();
+    assert.equal(button.width, original.width);
+    assert.equal(button.height, original.height);
+    assert(bubble.x >= 0 && bubble.y >= 0 && bubble.y + bubble.height < button.y);
+    assert.equal(await greeting.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
     assert(await greeting.isVisible());
     assert.equal(await greeting.textContent(), 'Chào anh/chị! Hôm nay anh/chị muốn xem giá, chọn dịch vụ hay gặp anh Trí ạ?');
     assert.equal(await page.evaluate(() => window.tones), 1);
@@ -70,7 +78,8 @@ try {
     assert(await greeting.isVisible());
     assert.equal(await greeting.textContent(), 'Chào anh/chị! Hôm nay anh/chị muốn xem giá, chọn dịch vụ hay gặp anh Trí ạ?');
     assert.equal(await page.evaluate(() => window.tones), 1);
-    await page.click('#chatOpen');
+    await greeting.click();
+    assert(await page.locator('#chatPanel').isVisible());
     assert(!await greeting.isVisible());
     console.log(width, 'suggestions, reminders and mute OK');
     await page.close();
