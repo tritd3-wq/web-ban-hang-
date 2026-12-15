@@ -19,7 +19,7 @@ export default route(async (req, res) => {
   res.statusCode = service ? 200 : 404;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.end('<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' +
-    title + ' | ' + escape(contact.data.brand) + '</title><link rel="stylesheet" href="/fonts/viettel/beausans.css"><link rel="stylesheet" href="/site.css"></head><body class="service-detail">' +
+    title + ' | ' + escape(contact.data.brand) + '</title><link rel="stylesheet" href="/fonts/viettel/beausans.css"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/chat.css"><script type="module" src="/chat.js"></script></head><body class="service-detail" data-phone="' + contact.data.hotline.replace(/\D/g, '') + '">' +
     '<main><a href="/#solutions">← Xem các dịch vụ</a><h1>' + title + '</h1>' +
     summary + image + actions + '</main></body></html>');
 });

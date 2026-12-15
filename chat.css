@@ -187,3 +187,11 @@ body:has(#chatPanel:popover-open) #chatOpen { opacity: 0; pointer-events: none; 
   white-space: normal;
   font-size: 16px;
 }
+
+.service-detail #chatOpen, .service-detail #chatPanel, .service-detail #chatPanel * {
+  box-sizing: border-box;
+}
+.service-detail #chatOpen, .service-detail #chatPanel {
+  --chat-bottom: calc(18px + env(safe-area-inset-bottom));
+}
+.service-detail main { padding-bottom: 110px; }

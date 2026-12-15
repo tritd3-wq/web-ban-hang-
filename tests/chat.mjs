@@ -52,6 +52,7 @@ try {
     assert(await page.locator('#choices input[value="sinvoice"]').isChecked());
     await page.click('#register-return');
     await page.click('#chatOpen');
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
     const greeting = page.locator('#chatGreeting');
     await page.clock.fastForward(60000);
     assert(!await greeting.isVisible());
@@ -132,6 +133,35 @@ try {
     });
     assert(checked > 0);
     console.log(width, height, checked, 'positions checked');
+    await page.close();
+  }
+  const custom = [{ id: 'chat-service', slug: 'chat-service', enabled: true, name: 'Dịch vụ thử', description: 'Thông tin dịch vụ' }];
+  await site.sql`INSERT INTO site_content(section, data) VALUES ('customServices', ${JSON.stringify(custom)}::jsonb)
+    ON CONFLICT (section) DO UPDATE SET data = excluded.data`;
+  for (const width of [320, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: width === 320 ? 568 : 900 } });
+    page.setDefaultTimeout(5000);
+    await page.route('https://**/*', route => route.abort());
+    for (const slug of ['chat-service', 'missing']) {
+      const response = await page.goto(site.url + '/dich-vu/' + slug);
+      assert.equal(response.status(), slug === 'missing' ? 404 : 200);
+      await page.click('#chatOpen');
+      assert.equal(await page.locator('#chatPanel').count(), 1);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.locator('#chatChoices button').first().click();
+      await page.click('#chatPanel [type=submit]');
+      await page.getByText('Bảng giá Viettel-CA', { exact: true }).click();
+      await page.waitForSelector('#caPricing[open]');
+    }
+    for (const [index, id] of [[4, 'chat-service'], [3, 'sinvoice']]) {
+      await page.goto(site.url + '/dich-vu/chat-service');
+      await page.click('#chatOpen');
+      await page.locator('#chatChoices button').nth(index).click();
+      await page.click('#chatPanel [type=submit]');
+      await page.locator('.chat-answer').getByText('Đăng ký tư vấn').click();
+      await page.waitForSelector('#choices input[value="' + id + '"]:checked', { state: 'attached' });
+    }
+    console.log(width, 'service pages, price and registration OK');
     await page.close();
   }
 } finally {

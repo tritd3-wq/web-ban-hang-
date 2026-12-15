@@ -1,7 +1,47 @@
 import { questions, answerFor } from './chat-answers.js';
 import { visitSection } from './navigation.js';
+import { request } from './ui.js';
 
+document.body.insertAdjacentHTML('beforeend', `
+<button id="chatOpen" popovertarget="chatPanel" aria-label="Mở Chat với Viettel">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 18a9 9 0 1 1 5 2.5L3 22z"/><path d="M7 10h10M7 14h7"/>
+  </svg>
+  <span>Chat với Viettel</span>
+  <span id="chatGreeting" role="status"></span>
+</button>
+<section id="chatPanel" popover role="dialog" aria-labelledby="chatTitle">
+  <div class="chat-head">
+    <button type="button" id="chatSound" aria-label="Tắt âm báo" title="Tắt âm báo">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a9.5 9.5 0 1 1 5 4L3 22z"/><path class="mute-mark" d="M2 2l20 20"/></svg>
+    </button>
+    <div><strong id="chatTitle">Tư vấn giải pháp số</strong><small>Viettel Đồng Nai · Trả lời tự động</small></div>
+    <button type="button" popovertarget="chatPanel" popovertargetaction="hide" aria-label="Đóng chat">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="chat-log" role="log" aria-label="Nội dung trò chuyện">
+    <p id="chatWelcome">Chào anh/chị! Hôm nay anh/chị muốn xem giá, chọn dịch vụ hay gặp anh Trí ạ?</p>
+    <div id="chatSuggestions">
+      <strong>Câu hỏi gợi ý</strong>
+      <div id="chatChoices"></div>
+      <button type="button" id="chatMore" aria-controls="chatChoices" aria-expanded="false">Xem thêm gợi ý ▾</button>
+    </div>
+  </div>
+  <form>
+    <textarea rows="1" aria-label="Câu hỏi" aria-describedby="chatPrivacy" placeholder="Nhập câu hỏi của bạn..." maxlength="500" required autofocus></textarea>
+    <button type="submit" aria-label="Gửi" disabled>
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L3 9l8 4 4 8zM11 13L22 2"/></svg>
+    </button>
+  </form>
+  <small id="chatPrivacy">Vui lòng không nhập số điện thoại hay email vào khung chat.</small>
+</section>
+`);
+
+const detail = document.body.classList.contains('service-detail');
 let content;
+if (detail) request('/api/content').then(setChatContent).catch(() => setChatContent(null));
+
 export function setChatContent(data) {
   content = data;
 }
@@ -40,12 +80,23 @@ panel.querySelector('form').addEventListener('submit', event => {
   for (const [id, name] of prices) {
     const price = document.querySelector('#cards #' + id + ' .tendoo-actions button');
     if (price) action('Bảng giá ' + name, () => price.click());
+    else if (detail) action('Bảng giá ' + name, () => location.assign('/?bang-gia=' + encodeURIComponent(id)));
   }
   if (register) action('Đăng ký tư vấn', () => {
+    if (detail) {
+      const current = document.querySelector('.service-detail .actions a');
+      const target = register === true ? current?.href || '/#register' : '/?dich-vu=' + encodeURIComponent(register) + '#register';
+      location.assign(target);
+      return;
+    }
     const choice = Array.from(document.querySelectorAll('#choices input')).find(item => item.value === register);
     if (choice) choice.checked = true;
     visitSection('form', launcher);
   });
+  if (detail && (register || !content)) {
+    const phone = document.body.dataset.phone;
+    if (phone) action('Gọi tư vấn', () => location.assign('tel:' + phone));
+  }
   input.value = '';
   send.disabled = true;
   input.style.height = '';
@@ -59,13 +110,14 @@ const call = document.getElementById('floatingCall');
 const contacts = [
   'a[href^="tel:"]:not(#floatingCall)', 'a[href^="mailto:"]', 'a[href="#form"]',
   'a[href="#register"]', 'a[href="#tammi-contact"]', '.connect-qr', '#tammi-return',
-  '#discoverConsult', '.tendoo-consult', '#submit'
+  '.service-detail .actions', '#discoverConsult', '.tendoo-consult', '#submit'
 ].join(',');
 
 function positionLauncher() {
   if (document.querySelector('dialog[open]')) return;
   const { left, right, height } = launcher.getBoundingClientRect();
-  const bottom = call.getBoundingClientRect().top - 12;
+  const bottom = call ? call.getBoundingClientRect().top - 12
+    : document.documentElement.clientHeight - parseFloat(getComputedStyle(panel).bottom);
   let top = bottom - height;
   const obstacles = Array.from(document.querySelectorAll(contacts), item => item.getBoundingClientRect())
     .filter(rect => rect.width && rect.right > left - 6 && rect.left < right + 6 && rect.top < bottom + 6)

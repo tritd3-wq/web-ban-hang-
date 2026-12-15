@@ -377,3 +377,8 @@ renderServices(content, consult);
 renderDiscovery(videos, content.services);
 setupNavigation();
 setChatContent(content === defaults ? null : content);
+
+const requestedPrice = new URLSearchParams(location.search).get('bang-gia');
+if (visibleServices.has(requestedPrice)) {
+  byId(requestedPrice)?.querySelector('.tendoo-actions button')?.click();
+}
