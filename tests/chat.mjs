@@ -13,6 +13,9 @@ try {
     await page.route('https://**/*', route => route.abort());
     await page.goto(site.url);
     await page.waitForSelector('.discover-option');
+    const label = page.locator('#chatOpen span');
+    await label.waitFor({ state: 'visible' });
+    assert.equal(await label.innerText(), 'Chat tư vấn');
     const press = selector => touch ? page.tap(selector) : page.click(selector);
     const panel = page.locator('#chatPanel');
     await press('#chatOpen');

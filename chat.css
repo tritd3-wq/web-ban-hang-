@@ -85,7 +85,7 @@
 }
 @media (max-width: 600px), (max-height: 480px) {
   #chatOpen { padding: 14px; }
-  #chatOpen span { display: none; }
+  #chatOpen span { white-space: nowrap; }
 }
 #chatPanel input::placeholder { color: #585e69; opacity: 1; }
 #chatOpen:focus-visible, #chatPanel :focus-visible {
