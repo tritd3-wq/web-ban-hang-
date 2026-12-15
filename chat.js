@@ -228,12 +228,24 @@ function clearGreeting() {
   schedulePosition();
 }
 panel.addEventListener('beforetoggle', clearGreeting);
-document.addEventListener('visibilitychange', clearGreeting);
-setInterval(() => {
+function showGreeting() {
   if (document.hidden || panel.matches(':popover-open') || document.querySelector('dialog[open]')) return;
-  greeting.textContent = document.getElementById('chatWelcome').textContent;
+  greeting.textContent = matchMedia('(max-height: 360px)').matches
+    ? 'Chào anh/chị! Em giúp gì được ạ?'
+    : document.getElementById('chatWelcome').textContent;
   positionLauncher();
   if (!greeting.textContent) return;
   chime();
   setTimeout(clearGreeting, 8000);
-}, 60000);
+}
+
+function startGreetings() {
+  showGreeting();
+  setInterval(showGreeting, 60000);
+}
+document.addEventListener('visibilitychange', clearGreeting);
+if (document.hidden) {
+  document.addEventListener('visibilitychange', startGreetings, { once: true });
+} else {
+  startGreetings();
+}

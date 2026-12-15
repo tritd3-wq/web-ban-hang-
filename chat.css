@@ -223,3 +223,6 @@ body:has(#chatPanel:popover-open) #chatOpen { opacity: 0; pointer-events: none; 
   --chat-bottom: calc(18px + env(safe-area-inset-bottom));
 }
 .service-detail main { padding-bottom: 110px; }
+@media (max-height: 360px) {
+  #chatGreeting { font-size: 15px; padding: 10px 12px; min-height: 44px; }
+}

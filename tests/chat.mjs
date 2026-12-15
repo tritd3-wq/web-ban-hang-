@@ -20,6 +20,7 @@ try {
     page.setDefaultTimeout(4000);
     await page.route('https://**/*', route => route.abort());
     await page.goto(site.url);
+    await page.waitForSelector('#chatGreeting', { timeout: 2000 });
     await page.click('#chatOpen');
     const buttons = page.locator('#chatChoices button:visible');
     assert.equal(await buttons.count(), 5);
@@ -90,6 +91,7 @@ try {
     page.setDefaultTimeout(3500);
     await page.route('https://**/*', route => route.abort());
     await page.goto(site.url);
+    await page.waitForSelector('#chatGreeting', { timeout: 2000 });
     await page.waitForSelector('.discover-option');
     const label = page.locator('#chatOpen span:first-of-type');
     await label.waitFor({ state: 'visible' });
@@ -153,6 +155,7 @@ try {
     await page.route('https://**/*', route => route.abort());
     for (const slug of ['chat-service', 'missing']) {
       const response = await page.goto(site.url + '/dich-vu/' + slug);
+      await page.waitForSelector('#chatGreeting', { timeout: 2000 });
       assert.equal(response.status(), slug === 'missing' ? 404 : 200);
       await page.click('#chatOpen');
       assert.equal(await page.locator('#chatPanel').count(), 1);
