@@ -25,7 +25,7 @@
 #chatOpen:hover, #chatPanel button:hover { background: #b60028; }
 #chatPanel {
   padding: 0;
-  width: min(360px, 100vw - 32px);
+  width: min(360px, 100% - 32px);
   height: min(410px, 100dvh - var(--chat-bottom) - 12px);
   border-radius: 20px;
   color: #242634;
@@ -44,11 +44,12 @@
   background: #d9002f;
   color: white;
 }
-#chatPanel small { display: block; }
-#chatPanel button { border-radius: 12px; height: 44px; padding: 0 15px; font-size: 16px; }
+#chatPanel small { display: block; font-size: 14px; }
+#chatPanel button { min-width: 44px; border-radius: 12px; height: 44px; padding: 0 15px; font-size: 16px; }
 #chatPanel .chat-head button { font-size: 28px; background: #ffffff20; }
 #chatPanel .chat-log {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 16px;
@@ -73,13 +74,29 @@
 #chatPanel input {
   flex: 1;
   min-width: 0;
+  min-height: 44px;
   padding: 10px;
-  border: 1px solid #cbd0d9;
+  border: 1px solid #858b98;
   border-radius: 12px;
   font: inherit;
 }
 @media (max-width: 600px) {
   #chatOpen, #chatPanel { right: 10px; --chat-bottom: calc(10px + 60px + 12px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 600px), (max-height: 480px) {
   #chatOpen { padding: 14px; }
   #chatOpen span { display: none; }
+}
+#chatPanel input::placeholder { color: #585e69; opacity: 1; }
+#chatOpen:focus-visible, #chatPanel :focus-visible {
+  outline: 3px solid #20212b;
+  outline-offset: 2px;
+}
+body:has(dialog[open]) #chatOpen { display: none; }
+body:has(#chatPanel:popover-open) #chatOpen { opacity: 0; pointer-events: none; }
+
+@media (max-height: 480px) {
+  #chatPanel .chat-head, #chatPanel form { padding: 5px 10px; }
+  #chatPanel .chat-log { padding: 8px; }
+  #chatPanel p { max-width: 100%; padding: 6px 10px; margin-bottom: 6px; }
 }
