@@ -361,21 +361,21 @@ dialog button[aria-label^="Đóng bảng giá"] {
 
 
 
-<button id="chatOpen" popovertarget="chatPanel" aria-label="Mở chat tư vấn">
+<button id="chatOpen" popovertarget="chatPanel" aria-label="Mở [TÊN HỘP CHAT]">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
     <path d="M4 18a9 9 0 1 1 5 2.5L3 22z"/><path d="M7 10h10M7 14h7"/>
   </svg>
-  <span>Chat tư vấn</span>
+  <span>[TÊN HỘP CHAT]</span>
   <span id="chatGreeting" role="status"></span>
 </button>
 <section id="chatPanel" popover role="dialog" aria-labelledby="chatTitle">
   <div class="chat-head">
-    <div><strong id="chatTitle">Tư vấn Viettel Đồng Nai</strong><small>Trả lời tự động</small></div>
+    <div><strong id="chatTitle">[TÊN HỘP CHAT]</strong><small>Trả lời tự động</small></div>
     <button type="button" id="chatSound" aria-label="Tắt âm báo" title="Tắt âm báo">🔔</button>
     <button type="button" popovertarget="chatPanel" popovertargetaction="hide" aria-label="Đóng chat">×</button>
   </div>
   <div class="chat-log" role="log" aria-label="Nội dung trò chuyện">
-    <p>Chào anh/chị! Anh/chị muốn tìm hiểu dịch vụ nào của Viettel ạ?</p>
+    <p id="chatWelcome">[LỜI CHÀO CỦA TÔI]</p>
     <div id="chatSuggestions">
       <strong>Câu hỏi gợi ý</strong>
       <div id="chatChoices"></div>

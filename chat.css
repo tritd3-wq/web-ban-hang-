@@ -8,7 +8,7 @@
   font: 16px/1.45 'FS PF BeauSans Pro', Arial, sans-serif;
 }
 #chatOpen, #chatPanel button {
-  background: #d9002f;
+  background: #cb002c;
   color: white;
   cursor: pointer;
   border: none;
@@ -41,11 +41,11 @@
 }
 #chatPanel .chat-head {
   justify-content: space-between;
-  background: #d9002f;
+  background: #cb002c;
   color: white;
 }
 #chatPanel small { display: block; font-size: 14px; }
-#chatPanel button { min-width: 44px; border-radius: 12px; height: 44px; padding: 0 15px; font-size: 16px; }
+#chatPanel button { min-width: 48px; border-radius: 12px; height: 48px; padding: 0 15px; font-size: 16px; }
 #chatPanel .chat-head button { font-size: 28px; background: #ffffff20; }
 #chatPanel .chat-log {
   flex: 1;
@@ -74,7 +74,7 @@
 #chatPanel textarea {
   flex: 1;
   min-width: 0;
-  min-height: 44px;
+  min-height: 48px;
   padding: 10px;
   border: 1px solid #858b98;
   border-radius: 12px;
@@ -102,21 +102,21 @@ body:has(#chatPanel:popover-open) #chatOpen { opacity: 0; pointer-events: none; 
 }
 
 #chatPanel textarea { resize: none; max-height: min(116px, 27dvh); }
-#chatPanel .chat-head { gap: 5px; }
+#chatPanel .chat-head { gap: 8px; }
 #chatPanel .chat-head div { flex: 1; }
-#chatPanel .chat-head button { width: 44px; padding: 0; }
+#chatPanel .chat-head button { width: 48px; padding: 0; }
 #chatPanel #chatSound { font-size: 19px; }
 #chatChoices { display: grid; gap: 7px; margin-top: 8px; }
 #chatPanel #chatSuggestions button {
   width: 100%;
   height: auto;
-  min-height: 44px;
+  min-height: 48px;
   padding: 9px 12px;
   border: 1px solid #ec9aad;
   border-radius: 16px;
   background: white;
   color: #b30029;
-  font: 500 15px/1.4 'FS PF BeauSans Pro', Arial, sans-serif;
+  font: 500 16px/1.45 'FS PF BeauSans Pro', Arial, sans-serif;
   text-align: left;
   white-space: normal;
 }
@@ -138,7 +138,7 @@ body:has(#chatPanel:popover-open) #chatOpen { opacity: 0; pointer-events: none; 
   margin-top: 8px;
   padding: 8px;
   height: auto;
-  min-height: 44px;
+  min-height: 48px;
   white-space: normal;
-  font-size: 15px;
+  font-size: 16px;
 }

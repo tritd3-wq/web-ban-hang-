@@ -164,7 +164,7 @@ panel.addEventListener('beforetoggle', clearGreeting);
 document.addEventListener('visibilitychange', clearGreeting);
 setInterval(() => {
   if (document.hidden || panel.matches(':popover-open') || document.querySelector('dialog[open]')) return;
-  greeting.textContent = 'Chào anh/chị! Em có thể hỗ trợ gì cho mình ạ?';
+  greeting.textContent = document.getElementById('chatWelcome').textContent;
   positionLauncher();
   if (launcher.style.visibility === 'hidden') return clearGreeting();
   chime();
