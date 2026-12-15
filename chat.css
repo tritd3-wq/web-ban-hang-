@@ -1,6 +1,7 @@
 #chatOpen, #chatPanel {
   position: fixed;
-  inset: auto auto calc(22px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  --chat-bottom: calc(22px + 80px + 12px + env(safe-area-inset-bottom));
+  inset: auto max(22px, env(safe-area-inset-right)) var(--chat-bottom) auto;
   border: 0;
   margin: 0;
   box-shadow: 0 6px 26px #20122630;
@@ -25,7 +26,7 @@
 #chatPanel {
   padding: 0;
   width: min(360px, 100vw - 32px);
-  height: min(410px, 100dvh - 42px - env(safe-area-inset-bottom));
+  height: min(410px, 100dvh - var(--chat-bottom) - 12px);
   border-radius: 20px;
   color: #242634;
   background: #fff;
@@ -78,7 +79,7 @@
   font: inherit;
 }
 @media (max-width: 600px) {
-  #chatOpen, #chatPanel { left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); }
+  #chatOpen, #chatPanel { right: 10px; --chat-bottom: calc(10px + 60px + 12px + env(safe-area-inset-bottom)); }
   #chatOpen { padding: 14px; }
   #chatOpen span { display: none; }
 }
