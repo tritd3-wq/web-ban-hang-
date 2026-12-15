@@ -8,6 +8,7 @@ export function setChatContent(data) {
 
 const panel = document.getElementById('chatPanel');
 const log = panel.querySelector('.chat-log');
+const send = panel.querySelector('[type=submit]');
 const input = panel.querySelector('textarea');
 
 function appendMessage(text, sender) {
@@ -46,6 +47,7 @@ panel.querySelector('form').addEventListener('submit', event => {
     visitSection('form', launcher);
   });
   input.value = '';
+  send.disabled = true;
   input.style.height = '';
   input.focus();
   log.scrollTop += reply.getBoundingClientRect().top - log.getBoundingClientRect().top - 8;
@@ -91,6 +93,7 @@ new ResizeObserver(schedulePosition).observe(document.body);
 positionLauncher();
 
 function resizeInput() {
+  send.disabled = !input.value.trim();
   input.style.height = 'auto';
   input.style.height = (input.scrollHeight + 2) + 'px';
 }
@@ -104,10 +107,10 @@ input.addEventListener('keydown', event => {
 
 const choices = document.getElementById('chatChoices');
 const more = document.getElementById('chatMore');
-questions.forEach(([, icon, question], index) => {
+questions.forEach(([, , question], index) => {
   const button = document.createElement('button');
   button.type = 'button';
-  button.textContent = icon + ' ' + question;
+  button.textContent = question;
   button.hidden = index >= 5;
   button.onclick = () => {
     input.value = question;
@@ -136,7 +139,7 @@ document.addEventListener('click', enableAudio);
 document.addEventListener('keydown', enableAudio);
 sound.onclick = () => {
   muted = !muted;
-  sound.textContent = muted ? '🔕' : '🔔';
+  sound.classList.toggle('muted', muted);
   sound.title = muted ? 'Bật âm báo' : 'Tắt âm báo';
   sound.setAttribute('aria-label', sound.title);
 };

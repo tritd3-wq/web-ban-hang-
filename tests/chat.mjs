@@ -28,7 +28,7 @@ try {
     const field = page.locator('#chatPanel textarea');
     for (const button of await buttons.all()) {
       await button.click();
-      const expected = (await button.innerText()).split(' ').slice(1).join(' ');
+      const expected = await button.innerText();
       assert.equal(await field.inputValue(), expected);
       assert(await field.evaluate(el => el.scrollHeight <= el.clientHeight + 1));
     }
@@ -87,7 +87,7 @@ try {
     const press = selector => touch ? page.tap(selector) : page.click(selector);
     const panel = page.locator('#chatPanel');
     await press('#chatOpen');
-    assert.equal(await page.locator('#chatTitle').innerText(), 'Trợ lý Viettel Đồng Nai');
+    assert.equal(await page.locator('#chatTitle').innerText(), 'Tư vấn giải pháp số');
     assert.equal(await page.locator('#chatWelcome').innerText(), 'Chào anh/chị! Hôm nay anh/chị muốn xem giá, chọn dịch vụ hay gặp anh Trí ạ?');
     await page.fill('#chatPanel textarea', 'x'.repeat(500));
     await press('#chatPanel [type=submit]');

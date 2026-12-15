@@ -24,43 +24,68 @@
 }
 #chatOpen:hover, #chatPanel button:hover { background: #b60028; }
 #chatPanel {
+  --red: #ee0033;
+  width: min(480px, 100% - 32px);
+  height: min(640px, 100dvh - var(--chat-bottom) - 12px);
   padding: 0;
-  width: min(360px, 100% - 32px);
-  height: min(560px, 100dvh - var(--chat-bottom) - 12px);
   border-radius: 20px;
-  color: #242634;
-  background: #fff;
+  background: white;
+  box-shadow: 0 12px 42px #14234029, 0 0 0 1px #dde6ef;
+  color: #10233f;
+  font-size: 18px;
+  line-height: 1.4;
   text-align: left;
+  overflow: hidden;
 }
 #chatPanel:popover-open { display: flex; flex-direction: column; }
-#chatPanel .chat-head, #chatPanel form {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px;
+#chatPanel button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--red);
+  font: inherit;
+}
+#chatPanel button[hidden], #chatPanel #chatSound:not(.muted) .mute-mark { display: none; }
+#chatPanel svg {
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
 }
 #chatPanel .chat-head {
-  justify-content: space-between;
-  background: #cb002c;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--red);
   color: white;
+  padding: 16px 20px 16px 10px;
 }
-#chatPanel small { display: block; font-size: 14px; }
-#chatPanel button { min-width: 48px; border-radius: 12px; height: 48px; padding: 0 15px; font-size: 16px; }
-#chatPanel .chat-head button { font-size: 28px; background: #ffffff20; }
+#chatPanel .chat-head div { flex: 1; }
+#chatPanel .chat-head button { background: transparent; }
+#chatPanel .chat-head button:hover { background: #ffffff26; }
+#chatPanel .chat-head button:focus-visible { outline-color: white; }
+#chatTitle { font-size: 21px; font-weight: 800; line-height: 1.2; }
+#chatWelcome, #chatPanel .chat-head small { text-wrap: balance; }
+#chatPanel .chat-head small { display: block; font-size: 16px; }
 #chatPanel .chat-log {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 16px;
-  background: #f6f7fa;
+  padding: 14px 20px 6px;
+  background: #f7f9fb;
 }
 #chatPanel p {
-  margin: 0 0 12px;
+  margin: 0 0 16px;
   width: fit-content;
   max-width: 88%;
-  padding: 10px 14px;
-  border-radius: 16px 16px 16px 4px;
+  padding: 10px 15px;
+  border: 1px solid #dce5ef;
+  border-radius: 20px 20px 20px 5px;
   background: white;
   overflow-wrap: anywhere;
   font: inherit;
@@ -68,18 +93,49 @@
 }
 #chatPanel .chat-question {
   margin-left: auto;
-  border-radius: 16px 16px 4px;
-  background: #ffe4ea;
+  border-radius: 20px 20px 5px;
+  background: #ffe8ed;
+  border-color: #ffcbd5;
+}
+#chatSuggestions > strong { font-size: 16px; color: #586a80; }
+#chatChoices { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 8px; }
+#chatPanel #chatSuggestions button {
+  max-width: 100%;
+  padding: 7px 16px;
+  border: 1px solid #ffafbf;
+  border-radius: 24px;
+  background: white;
+  color: #d5002e;
+  text-align: left;
+  white-space: normal;
+}
+#chatPanel #chatSuggestions #chatMore { margin: 0 auto; border: 0; background: transparent; font-size: 16px; }
+#chatPanel #chatSuggestions button:hover { background: #fff0f3; border-color: var(--red); }
+#chatPanel form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  border-top: 1px solid #dce5ef;
 }
 #chatPanel textarea {
   flex: 1;
   min-width: 0;
-  min-height: 48px;
-  padding: 10px;
-  border: 1px solid #858b98;
-  border-radius: 12px;
+  min-height: 50px;
+  max-height: min(122px, 30dvh);
+  padding: 11px 18px;
+  resize: none;
+  border: 1px solid #aeb9c8;
+  border-radius: 26px;
+  color: inherit;
   font: inherit;
 }
+#chatPanel textarea::placeholder { color: #71798a; opacity: 1; }
+#chatPanel textarea:focus { border-color: var(--red); outline: 2px solid #ffcfda; outline-offset: 1px; }
+#chatPanel form button { width: 50px; height: 50px; }
+#chatPanel form button:disabled { opacity: 1; background: #fa7d97; cursor: default; }
+#chatPanel form button:enabled:hover, #chatPanel .chat-answer button:hover { background: #bf0029; }
+#chatPrivacy { text-align: center; padding: 0 12px 12px; font-size: 14px; color: #536884; }
 @media (max-width: 600px) {
   #chatOpen, #chatPanel { right: 10px; --chat-bottom: calc(10px + 60px + 12px + env(safe-area-inset-bottom)); }
 }
@@ -87,7 +143,6 @@
   #chatOpen { padding: 14px; }
   #chatOpen span { white-space: nowrap; }
 }
-#chatPanel textarea::placeholder { color: #585e69; opacity: 1; }
 #chatOpen:focus-visible, #chatPanel :focus-visible {
   outline: 3px solid #20212b;
   outline-offset: 2px;
@@ -95,33 +150,23 @@
 body:has(dialog[open]) #chatOpen { display: none; }
 body:has(#chatPanel:popover-open) #chatOpen { opacity: 0; pointer-events: none; }
 
-@media (max-height: 480px) {
-  #chatPanel .chat-head, #chatPanel form { padding: 5px 10px; }
-  #chatPanel .chat-log { padding: 8px; }
-  #chatPanel p { max-width: 100%; padding: 6px 10px; margin-bottom: 6px; }
-}
 
-#chatPanel textarea { resize: none; max-height: min(116px, 27dvh); }
-#chatPanel .chat-head { gap: 8px; }
-#chatPanel .chat-head div { flex: 1; }
-#chatPanel .chat-head button { width: 48px; padding: 0; }
-#chatPanel #chatSound { font-size: 19px; }
-#chatChoices { display: grid; gap: 7px; margin-top: 8px; }
-#chatPanel #chatSuggestions button {
-  width: 100%;
-  height: auto;
-  min-height: 48px;
-  padding: 9px 12px;
-  border: 1px solid #ec9aad;
-  border-radius: 16px;
-  background: white;
-  color: #b30029;
-  font: 500 16px/1.45 'FS PF BeauSans Pro', Arial, sans-serif;
-  text-align: left;
-  white-space: normal;
+@media (max-width: 510px), (max-height: 480px) {
+  #chatPanel { font-size: 16px; }
+  #chatPanel .chat-head { gap: 2px; padding: 10px 6px; }
+  #chatTitle { font-size: 18px; }
+  #chatPanel .chat-head small, #chatPrivacy { font-size: 13px; }
+  #chatPanel .chat-log { padding: 12px; }
+  #chatPanel p { max-width: 95%; }
+  #chatPanel form { padding: 10px; gap: 6px; }
+  #chatPanel textarea { padding: 12px; }
 }
-#chatPanel #chatSuggestions #chatMore { text-align: center; background: transparent; border: 0; }
-#chatPanel #chatSuggestions button:hover { background: #ffedf1; }
+@media (max-height: 480px) {
+  #chatPanel .chat-head, #chatPanel form { padding: 3px 8px; }
+  #chatPrivacy { padding-bottom: 3px; }
+  #chatPanel form button { width: 44px; height: 44px; }
+  #chatPanel textarea { min-height: 44px; padding: 9px 12px; }
+}
 #chatOpen:has(#chatGreeting:not(:empty)) {
   flex-wrap: wrap;
   justify-content: center;
@@ -130,10 +175,10 @@ body:has(#chatPanel:popover-open) #chatOpen { opacity: 0; pointer-events: none; 
 }
 #chatOpen #chatGreeting { white-space: normal; font-weight: 500; }
 #chatGreeting:empty { display: none; }
-#chatPanel #chatChoices button[hidden] { display: none; }
+
 #chatPanel .chat-answer { white-space: pre-line; }
 #chatPanel .chat-answer button {
-  display: block;
+  border-radius: 16px;
   width: 100%;
   margin-top: 8px;
   padding: 8px;

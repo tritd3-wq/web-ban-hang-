@@ -370,9 +370,13 @@ dialog button[aria-label^="Đóng bảng giá"] {
 </button>
 <section id="chatPanel" popover role="dialog" aria-labelledby="chatTitle">
   <div class="chat-head">
-    <div><strong id="chatTitle">Trợ lý Viettel Đồng Nai</strong><small>Trả lời tự động</small></div>
-    <button type="button" id="chatSound" aria-label="Tắt âm báo" title="Tắt âm báo">🔔</button>
-    <button type="button" popovertarget="chatPanel" popovertargetaction="hide" aria-label="Đóng chat">×</button>
+    <button type="button" id="chatSound" aria-label="Tắt âm báo" title="Tắt âm báo">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a9.5 9.5 0 1 1 5 4L3 22z"/><path class="mute-mark" d="M2 2l20 20"/></svg>
+    </button>
+    <div><strong id="chatTitle">Tư vấn giải pháp số</strong><small>Viettel Đồng Nai · Trả lời tự động</small></div>
+    <button type="button" popovertarget="chatPanel" popovertargetaction="hide" aria-label="Đóng chat">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
   </div>
   <div class="chat-log" role="log" aria-label="Nội dung trò chuyện">
     <p id="chatWelcome">Chào anh/chị! Hôm nay anh/chị muốn xem giá, chọn dịch vụ hay gặp anh Trí ạ?</p>
@@ -383,9 +387,12 @@ dialog button[aria-label^="Đóng bảng giá"] {
     </div>
   </div>
   <form>
-    <textarea rows="1" aria-label="Câu hỏi" placeholder="Nhập câu hỏi…" maxlength="500" required autofocus></textarea>
-    <button type="submit">Gửi</button>
+    <textarea rows="1" aria-label="Câu hỏi" aria-describedby="chatPrivacy" placeholder="Nhập câu hỏi của bạn..." maxlength="500" required autofocus></textarea>
+    <button type="submit" aria-label="Gửi" disabled>
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L3 9l8 4 4 8zM11 13L22 2"/></svg>
+    </button>
   </form>
+  <small id="chatPrivacy">Vui lòng không nhập số điện thoại hay email vào khung chat.</small>
 </section>
 
 <script defer="" src="solution-ticker.js"></script><script type="module" src="site.js"></script></body></html>
